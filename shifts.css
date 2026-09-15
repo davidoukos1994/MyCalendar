@@ -1,0 +1,11 @@
+[hidden]{display:none!important}
+.shift-card{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;border:1px solid #afc0d0;border-radius:18px;padding:16px;margin:0 0 16px;font:inherit;color:#14233a;background:#fff}
+.shift-card strong,.shift-card small{display:block;margin-bottom:5px}.shift-card strong{font-size:1.25rem}.edit-label{font-size:14px}
+.shift-card.morning,.calendar-day.shift-morning{background:#6bcef2;color:#102b3d}
+.shift-card.afternoon,.calendar-day.shift-afternoon{background:#ff9f20;color:#342000}
+.shift-card.night,.calendar-day.shift-night{background:#666;color:#fff}
+.shift-card.off,.calendar-day.shift-off{background:#fff;color:#172335;border-color:#a7b5c5}
+.shift-card.leave,.calendar-day.shift-leave{background:#d5ecd8;color:#193f22}
+.calendar-day{min-height:60px;aspect-ratio:auto;font-size:16px}.calendar-day small{display:block;font-size:12px;margin-top:5px}.calendar-day.selected{outline:3px solid #1769d2;outline-offset:-3px}.calendar-day.other{opacity:.55}
+.leave-panel{margin:12px 0 25px;background:white;border:1px solid #dce5ef;border-radius:18px;padding:16px;display:grid;grid-template-columns:1fr auto;gap:10px}.leave-panel label,.leave-panel small{grid-column:1/-1;margin:0}.leave-panel input{margin:0;min-width:0}.leave-panel small{font-size:14px;color:#526277}
+button{cursor:pointer}#shiftDialog p{line-height:1.5}
