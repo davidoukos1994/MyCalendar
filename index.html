@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b2a52">
+  <meta name="description" content="Προσωπική ατζέντα με ημερολόγιο, σημειώσεις και υπενθυμίσεις.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Η Ατζέντα μου">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Η Ατζέντα μου</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow" id="todayWeekday">ΣΗΜΕΡΑ</p>
+        <h1 id="todayDate">Η ατζέντα μου</h1>
+      </div>
+      <button class="icon-btn" id="openSettings" aria-label="Ρυθμίσεις">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.4a3.4 3.4 0 1 0 0-6.8 3.4 3.4 0 0 0 0 6.8Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.9 1.9-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56v.1h-2.7V20a1.7 1.7 0 0 0-1.03-1.56 1.7 1.7 0 0 0-1.88.34l-.06.06-1.9-1.9.06-.06A1.7 1.7 0 0 0 7.76 15a1.7 1.7 0 0 0-1.56-1.03h-.1v-2.7h.1A1.7 1.7 0 0 0 7.76 10a1.7 1.7 0 0 0-.34-1.88l-.06-.06 1.9-1.9.06.06a1.7 1.7 0 0 0 1.88.34A1.7 1.7 0 0 0 12.23 5v-.1h2.7V5a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.88-.34l.06-.06 1.9 1.9-.06.06A1.7 1.7 0 0 0 19.4 10a1.7 1.7 0 0 0 1.56 1.03h.1v2.7h-.1A1.7 1.7 0 0 0 19.4 15Z"/></svg>
+      </button>
+    </header>
+
+    <main>
+      <section class="week-strip" id="weekStrip" aria-label="Επιλογή ημέρας"></section>
+
+      <section class="summary-card">
+        <div>
+          <span class="summary-number" id="openCount">0</span>
+          <span class="summary-label">εκκρεμότητες</span>
+        </div>
+        <div class="progress-track"><span id="progressBar"></span></div>
+        <span class="progress-label" id="progressText">Η μέρα είναι ελεύθερη</span>
+      </section>
+
+      <section class="section-head">
+        <div>
+          <p class="section-kicker" id="selectedLabel">ΣΗΜΕΡΑ</p>
+          <h2>Σημειώσεις ημέρας</h2>
+        </div>
+        <button class="text-btn" id="jumpToday">Σήμερα</button>
+      </section>
+
+      <div class="agenda-list" id="agendaList"></div>
+
+      <button class="add-card" id="addNote">
+        <span class="plus">+</span>
+        <span><strong>Νέα σημείωση</strong><small>Πρόσθεσε ώρα και υπενθύμιση</small></span>
+      </button>
+
+      <section class="calendar-section" id="calendarSection" hidden>
+        <div class="calendar-toolbar">
+          <button class="icon-btn light" id="prevMonth" aria-label="Προηγούμενος μήνας">‹</button>
+          <h2 id="monthTitle"></h2>
+          <button class="icon-btn light" id="nextMonth" aria-label="Επόμενος μήνας">›</button>
+        </div>
+        <div class="calendar-weekdays"><span>Δ</span><span>Τ</span><span>Τ</span><span>Π</span><span>Π</span><span>Σ</span><span>Κ</span></div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+      </section>
+
+      <section class="all-section" id="allSection" hidden>
+        <div class="section-head compact"><h2>Όλες οι σημειώσεις</h2></div>
+        <div class="agenda-list" id="allList"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Κύρια πλοήγηση">
+      <button class="nav-item active" data-view="today"><svg viewBox="0 0 24 24"><path d="M4 8h16M8 3v3m8-3v3M6 5h12a2 2 0 0 1 2 2v12H4V7a2 2 0 0 1 2-2Z"/></svg><span>Σήμερα</span></button>
+      <button class="nav-item" data-view="calendar"><svg viewBox="0 0 24 24"><path d="M4 8h16M8 3v3m8-3v3M6 5h12a2 2 0 0 1 2 2v12H4V7a2 2 0 0 1 2-2Z"/><path d="M8 12h2m4 0h2m-8 4h2m4 0h2"/></svg><span>Ημερολόγιο</span></button>
+      <button class="nav-item" data-view="all"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Όλα</span></button>
+    </nav>
+  </div>
+
+  <dialog id="noteDialog" class="sheet-dialog">
+    <form id="noteForm">
+      <div class="sheet-handle"></div>
+      <div class="dialog-head"><div><p class="section-kicker">ΠΡΟΣΩΠΙΚΗ ΑΤΖΕΝΤΑ</p><h2 id="dialogTitle">Νέα σημείωση</h2></div><button type="button" class="close-btn" data-close="noteDialog" aria-label="Κλείσιμο">×</button></div>
+      <input type="hidden" id="noteId">
+      <label>Τίτλος<input id="noteTitle" maxlength="80" placeholder="Τι θέλεις να θυμηθείς;" required></label>
+      <div class="form-row">
+        <label>Ημερομηνία<input type="date" id="noteDate" required></label>
+        <label>Ώρα<input type="time" id="noteTime"></label>
+      </div>
+      <label>Σημειώσεις<textarea id="noteText" rows="4" maxlength="800" placeholder="Πρόσθεσε λεπτομέρειες..."></textarea></label>
+      <label class="switch-row"><span><strong>Υπενθύμιση</strong><small>Ειδοποίηση την επιλεγμένη ώρα</small></span><input type="checkbox" id="noteReminder"><i></i></label>
+      <label id="repeatWrap">Επανάληψη<select id="noteRepeat"><option value="none">Καμία</option><option value="daily">Κάθε μέρα</option><option value="weekly">Κάθε εβδομάδα</option><option value="monthly">Κάθε μήνα</option></select></label>
+      <div class="form-actions"><button type="button" class="danger-btn" id="deleteNote" hidden>Διαγραφή</button><button class="primary-btn" type="submit">Αποθήκευση</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="settingsDialog" class="sheet-dialog">
+    <div class="settings-content">
+      <div class="sheet-handle"></div>
+      <div class="dialog-head"><div><p class="section-kicker">Η ΑΤΖΕΝΤΑ ΜΟΥ</p><h2>Ρυθμίσεις</h2></div><button type="button" class="close-btn" data-close="settingsDialog">×</button></div>
+      <div class="setting-card"><div class="setting-icon">🔔</div><div><strong>Ειδοποιήσεις</strong><p id="notificationStatus">Δεν έχουν ενεργοποιηθεί</p></div><button id="enableNotifications" class="small-btn">Ενεργοποίηση</button></div>
+      <div class="info-box"><strong>Χρήσιμη συμβουλή</strong><p>Στο iPhone πρόσθεσε τη σελίδα στην Αφετηρία από το κουμπί Κοινοποίηση. Για πιο αξιόπιστες υπενθυμίσεις, άνοιγε την ατζέντα καθημερινά.</p></div>
+      <button id="exportData" class="outline-btn">Εξαγωγή αντιγράφου</button>
+      <label class="outline-btn file-btn">Εισαγωγή αντιγράφου<input id="importData" type="file" accept="application/json"></label>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
