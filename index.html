@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="shifts.css">
   <title>Η Ατζέντα μου</title>
-</head>
+<link rel="stylesheet" href="payments.css"></head>
 <body>
   <div class="app-shell">
     <header class="topbar">
@@ -68,13 +68,15 @@
         <div class="section-head compact"><h2>Όλες οι σημειώσεις</h2></div>
         <div class="agenda-list" id="allList"></div>
       </section>
-    </main>
+    <section id="payments" hidden>
+<div class="section-head"><h2>Οι δόσεις μου</h2><button class="primary-btn" id="newPlan">＋ Νέα δόση</button></div>
+<div id="planList"></div></section></main>
 
     <nav class="bottom-nav" aria-label="Κύρια πλοήγηση">
       <button class="nav-item active" data-view="today"><svg viewBox="0 0 24 24"><path d="M4 8h16M8 3v3m8-3v3M6 5h12a2 2 0 0 1 2 2v12H4V7a2 2 0 0 1 2-2Z"/></svg><span>Σήμερα</span></button>
       <button class="nav-item" data-view="calendar"><svg viewBox="0 0 24 24"><path d="M4 8h16M8 3v3m8-3v3M6 5h12a2 2 0 0 1 2 2v12H4V7a2 2 0 0 1 2-2Z"/><path d="M8 12h2m4 0h2m-8 4h2m4 0h2"/></svg><span>Ημερολόγιο</span></button>
       <button class="nav-item" data-view="all"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Όλα</span></button>
-    </nav>
+    <button class="nav-item" data-view="payments"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg>Δόσεις</button></nav>
   </div>
 
   <dialog id="noteDialog" class="sheet-dialog">
@@ -108,5 +110,13 @@
   <div class="toast" id="toast" role="status"></div>
   <script src="app.js"></script>
   <script src="shifts.js"></script>
-</body>
+<dialog id="planDialog" class="sheet-dialog"><form id="planForm">
+<div class="dialog-head"><h2>Μηνιαίες δόσεις</h2><button type="button" class="close-btn" onclick="this.closest('dialog').close()" aria-label="Κλείσιμο">×</button></div>
+<label>Περιγραφή<input id="pName" placeholder="π.χ. Κινητό" required maxlength="70"></label>
+<label>Ποσό ανά δόση (€)<input id="pAmount" inputmode="decimal" placeholder="π.χ. 45,90" required></label>
+<div class="form-row"><label>Σύνολο δόσεων<input id="pTotal" type="number" inputmode="numeric" min="1" max="1200" required></label>
+<label>Ήδη πληρωμένες<input id="pPaid" type="number" inputmode="numeric" min="0" value="0" required></label></div>
+<label>Ημερομηνία επόμενης απλήρωτης δόσης<input id="pDate" type="date" min="1900-01-01" max="9800-12-31" required></label>
+<p id="pHint"></p><div class="form-actions"><button type="button" id="pDelete" class="danger-btn">Διαγραφή</button><button class="primary-btn">Αποθήκευση</button></div>
+</form></dialog><script src="payments.js"></script></body>
 </html>
