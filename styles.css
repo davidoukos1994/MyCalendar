@@ -1,11 +1,553 @@
-:root{--navy:#0b2a52;--blue:#1769d2;--sky:#eaf4ff;--ink:#14233a;--muted:#6f7d90;--line:#dce5ef;--white:#fff;--danger:#d73a4a;--shadow:0 14px 38px rgba(12,42,82,.12);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#edf3f9;color-scheme:light}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(160deg,#dcecff 0,#f5f8fb 36%,#eef3f8 100%);-webkit-tap-highlight-color:transparent}.app-shell{width:min(100%,720px);margin:auto;min-height:100vh;background:#f8fafc;padding-bottom:94px;box-shadow:0 0 60px rgba(14,43,77,.12)}
-.topbar{position:relative;display:flex;align-items:center;justify-content:space-between;padding:max(24px,env(safe-area-inset-top)) 22px 20px;background:var(--navy);color:white;overflow:hidden}.topbar:after{content:"";position:absolute;width:180px;height:180px;border:32px solid rgba(77,161,255,.13);border-radius:50%;right:-82px;top:-80px}.eyebrow,.section-kicker{margin:0 0 5px;font-size:.72rem;letter-spacing:.15em;font-weight:800;color:#78b9ff}.topbar h1{position:relative;margin:0;font-size:1.55rem;line-height:1.2;z-index:1}.icon-btn{position:relative;z-index:1;width:44px;height:44px;border:1px solid rgba(255,255,255,.25);border-radius:14px;background:rgba(255,255,255,.1);color:white;display:grid;place-items:center;font-size:1.75rem}.icon-btn svg,.nav-item svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-main{padding:0 18px}.week-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin:18px 0}.day-pill{border:0;background:transparent;border-radius:18px;padding:9px 2px;color:var(--muted);font:inherit;min-width:0}.day-pill span{display:block;font-size:.68rem;font-weight:750;text-transform:uppercase}.day-pill strong{display:grid;place-items:center;margin:5px auto 0;width:34px;height:34px;border-radius:12px;font-size:.96rem}.day-pill.has-notes strong:after{content:"";width:4px;height:4px;border-radius:50%;background:var(--blue);position:absolute;margin-top:25px}.day-pill strong{position:relative}.day-pill.active{background:var(--navy);color:white;box-shadow:0 8px 20px rgba(11,42,82,.2)}.day-pill.active strong{background:var(--blue)}.day-pill.active.has-notes strong:after{background:white}
-.summary-card{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;background:linear-gradient(125deg,#1769d2,#0d4c9c);color:white;border-radius:20px;padding:16px 18px;box-shadow:0 12px 28px rgba(23,105,210,.2)}.summary-number{font-size:1.75rem;font-weight:850}.summary-label{display:block;font-size:.67rem;opacity:.78}.progress-track{height:6px;border-radius:9px;background:rgba(255,255,255,.22);overflow:hidden}.progress-track span{display:block;height:100%;width:0;background:white;border-radius:inherit;transition:width .25s}.progress-label{font-size:.74rem;font-weight:700;text-align:right;max-width:88px}
-.section-head{display:flex;align-items:flex-end;justify-content:space-between;margin:26px 2px 13px}.section-head h2{margin:0;font-size:1.22rem}.section-head.compact{margin-top:8px}.section-head .section-kicker{color:var(--blue)}.text-btn{border:0;background:var(--sky);color:var(--blue);font-weight:750;border-radius:10px;padding:8px 10px}.agenda-list{display:flex;flex-direction:column;gap:10px}.agenda-item{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;background:white;border:1px solid var(--line);border-radius:18px;padding:13px 12px;box-shadow:0 5px 16px rgba(16,46,80,.05)}.agenda-time{font-size:.85rem;font-weight:800;color:var(--blue);text-align:center}.agenda-time small{display:block;color:var(--muted);font-size:.62rem;margin-top:3px}.agenda-content{min-width:0}.agenda-content h3{margin:0 0 4px;font-size:1rem;overflow-wrap:anywhere}.agenda-content p{margin:0;color:var(--muted);font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.agenda-item.completed{opacity:.58}.agenda-item.completed h3{text-decoration:line-through}.check-btn{width:34px;height:34px;border:2px solid #b7c7da;border-radius:50%;background:white;color:white;font-weight:900}.completed .check-btn{background:var(--blue);border-color:var(--blue)}.empty-state{text-align:center;padding:30px 18px;background:white;border:1px dashed #c9d6e4;border-radius:20px;color:var(--muted)}.empty-state .empty-icon{font-size:2.1rem;margin-bottom:8px}.empty-state strong{display:block;color:var(--ink);margin-bottom:5px}
-.add-card{width:100%;display:flex;align-items:center;gap:12px;margin:12px 0 24px;padding:12px;border:1px dashed #aabed4;border-radius:18px;background:rgba(255,255,255,.55);color:var(--ink);text-align:left}.add-card .plus{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:var(--blue);color:white;font-size:1.6rem}.add-card strong,.add-card small{display:block}.add-card small{color:var(--muted);margin-top:3px}
-.bottom-nav{position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,720px);display:grid;grid-template-columns:repeat(3,1fr);background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:8px 12px max(8px,env(safe-area-inset-bottom));backdrop-filter:blur(16px)}.nav-item{border:0;background:transparent;color:#8290a3;padding:5px;display:flex;flex-direction:column;align-items:center;gap:3px;font:inherit;font-size:.68rem;font-weight:700}.nav-item.active{color:var(--blue)}
-.calendar-section,.all-section{padding:12px 0 25px}.calendar-toolbar{display:flex;align-items:center;justify-content:space-between;margin:7px 0 16px}.calendar-toolbar h2{font-size:1.15rem}.icon-btn.light{background:white;color:var(--navy);border-color:var(--line)}.calendar-weekdays,.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.calendar-weekdays span{text-align:center;font-size:.7rem;color:var(--muted);font-weight:800;padding:7px}.calendar-day{aspect-ratio:1;border:1px solid transparent;background:white;border-radius:12px;color:var(--ink);font:inherit;font-size:.82rem;position:relative}.calendar-day.other{opacity:.3}.calendar-day.today{border-color:var(--blue);color:var(--blue);font-weight:850}.calendar-day.selected{background:var(--navy);color:white}.calendar-day.has-notes:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:var(--blue);bottom:5px;left:50%;transform:translateX(-50%)}.calendar-day.selected:after{background:white}
-dialog{border:0;padding:0;background:transparent;max-width:none}dialog::backdrop{background:rgba(3,17,35,.55);backdrop-filter:blur(3px)}.sheet-dialog{width:min(100%,720px);margin:auto auto 0;max-height:94vh}.sheet-dialog>form,.settings-content{background:white;border-radius:26px 26px 0 0;padding:10px 20px max(24px,env(safe-area-inset-bottom));overflow:auto;max-height:94vh}.sheet-handle{width:42px;height:5px;background:#d7dee8;border-radius:9px;margin:0 auto 18px}.dialog-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px}.dialog-head h2{margin:0;font-size:1.45rem}.dialog-head .section-kicker{color:var(--blue)}.close-btn{border:0;background:#edf2f7;width:36px;height:36px;border-radius:12px;font-size:1.45rem;color:var(--muted)}label{display:block;font-size:.8rem;font-weight:800;color:#506077;margin-bottom:15px}input,textarea,select{display:block;width:100%;margin-top:7px;border:1px solid #cdd9e6;border-radius:13px;padding:13px 12px;font:inherit;font-size:16px;color:var(--ink);background:#fbfdff;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(23,105,210,.11)}textarea{resize:vertical}.form-row{display:grid;grid-template-columns:1.15fr .85fr;gap:12px}.switch-row{display:flex;align-items:center;justify-content:space-between;background:#f3f7fb;padding:13px;border-radius:15px}.switch-row span strong,.switch-row span small{display:block}.switch-row span small{margin-top:3px;font-weight:500}.switch-row input{display:none}.switch-row i{width:48px;height:28px;background:#bdc9d6;border-radius:20px;position:relative;transition:.2s}.switch-row i:after{content:"";position:absolute;width:22px;height:22px;background:white;border-radius:50%;top:3px;left:3px;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:.2s}.switch-row input:checked+i{background:var(--blue)}.switch-row input:checked+i:after{transform:translateX(20px)}.form-actions{display:flex;gap:10px;margin-top:6px}.primary-btn,.danger-btn,.outline-btn,.small-btn{border:0;border-radius:13px;padding:13px 16px;font:inherit;font-weight:800}.primary-btn{background:var(--blue);color:white;flex:1}.danger-btn{background:#fff0f2;color:var(--danger)}.setting-card{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:15px;background:#f3f7fb;border-radius:16px}.setting-icon{font-size:1.5rem}.setting-card strong{display:block}.setting-card p{font-size:.72rem;color:var(--muted);margin:3px 0}.small-btn{padding:9px 10px;background:var(--blue);color:white;font-size:.72rem}.info-box{background:#eaf4ff;border-left:4px solid var(--blue);border-radius:12px;padding:13px;margin:15px 0;color:#40546c}.info-box p{font-size:.82rem;line-height:1.5;margin:5px 0 0}.outline-btn{display:block;width:100%;text-align:center;background:white;border:1px solid #cbd7e4;color:var(--navy);margin-top:10px}.file-btn input{display:none}.toast{position:fixed;z-index:30;bottom:100px;left:50%;transform:translate(-50%,20px);background:#102842;color:white;padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;font-size:.85rem;box-shadow:var(--shadow)}.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(min-width:600px){.topbar{padding-left:30px;padding-right:30px}main{padding:0 30px}.sheet-dialog>form,.settings-content{border-radius:26px 26px 0 0;padding-left:28px;padding-right:28px}}@media(max-width:370px){main{padding:0 12px}.week-strip{gap:2px}.day-pill strong{width:31px;height:31px}.summary-card{padding:14px 12px}.progress-label{display:none}.summary-card{grid-template-columns:auto 1fr}.agenda-item{grid-template-columns:50px 1fr auto}}
+:root{--ink:#17212b;--blue:#1f3b5b;--line:#2b2b2b;--muted:#667085;--paper:#fff;--bg:#eef1f4;--danger:#9d2b2b;--green:#3b6b52;--yellow:#fff18c}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans",sans-serif;color:var(--ink);background:var(--bg)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:14px 22px;background:var(--blue);color:#fff}.topbar h1{margin:0;font-size:1.35rem}.topbar p{margin:.25rem 0 0;font-size:.85rem;opacity:.85}.status{font-size:.8rem;background:#ffffff22;padding:.45rem .7rem;border-radius:999px}
+.tabs{display:flex;gap:4px;padding:8px 10px;background:#fff;border-bottom:1px solid #ccd2d8;position:sticky;top:0;z-index:5;overflow:auto}.tab{border:0;background:#edf1f5;padding:.7rem 1rem;border-radius:8px;font-weight:700;white-space:nowrap}.tab.active{background:var(--blue);color:#fff}
+main{padding:12px}.view{display:none}.view.active{display:block}.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.toolbar label{font-weight:700}.toolbar input{padding:.48rem}
+button,.file-label{border:1px solid #aeb7c0;background:#fff;padding:.58rem .78rem;border-radius:7px;cursor:pointer;font-weight:700}button:hover,.file-label:hover{background:#f3f6f8}.danger{color:var(--danger);border-color:#d8aaaa}
+.sheet-wrap{background:#fff;border:1px solid #bbc3ca;overflow:auto;max-height:calc(100vh - 180px)}table.excel{border-collapse:collapse;background:var(--paper);min-width:100%;table-layout:fixed}table.excel th,table.excel td{border:1px solid var(--line);padding:0;vertical-align:top}table.excel th{background:#f0f0ed;font-size:11px;text-align:center;padding:6px 4px}.row-label{width:125px;min-width:125px;font-weight:700}.weekly-sheet td{height:95px;min-width:190px}.weekly-sheet tr.compact td{height:52px}.weekly-sheet tr.totals td{height:42px;background:#f6f8f3}.daily-sheet{min-width:1700px}.daily-sheet th{min-width:105px}.daily-sheet td{height:42px}.daily-sheet th:nth-child(1){min-width:45px}.daily-sheet th:nth-child(2),.daily-sheet th:nth-child(3){min-width:125px}.daily-sheet th:nth-child(6){min-width:180px}
+.cell-input{width:100%;height:100%;min-height:inherit;border:0;background:transparent;padding:7px;font:12px/1.35 Arial,sans-serif;resize:none;outline:none;text-transform:uppercase}.cell-input:focus{box-shadow:inset 0 0 0 3px #2d72d9;background:#f8fbff}.cell-input.yellow{background:var(--yellow)}.cell-input.redtext{color:#a92323;font-weight:700}.selected-cell{outline:3px solid #2d72d9;outline-offset:-3px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.card{background:#fff;border:1px solid #cbd2d8;border-radius:10px;padding:16px}.card h2{font-size:1rem;margin-top:0}.card textarea{width:100%;padding:10px}.narrow{max-width:560px}.stack{display:flex;flex-direction:column;gap:10px}.hint{color:var(--muted);font-size:.88rem}
+dialog{border:0;border-radius:12px;max-width:820px;width:min(94vw,820px);box-shadow:0 20px 60px #0006}dialog::backdrop{background:#0008}.ocr-panel{padding:4px}.dialog-head{display:flex;justify-content:space-between;align-items:center}.dialog-head h2{margin:.3rem 0}.dialog-head button{border:0}.progress{height:10px;background:#e6e9ed;border-radius:10px;overflow:hidden}.progress div{height:100%;width:0;background:var(--green);transition:width .2s}.ocr-panel textarea{width:100%;margin-top:10px;font-family:monospace}
+@media(max-width:700px){.topbar{align-items:flex-start}.topbar p{display:none}main{padding:6px}.sheet-wrap{max-height:calc(100vh - 150px)}.weekly-sheet td{min-width:160px}.toolbar button,.toolbar label{font-size:.82rem}}
+@media print{.topbar,.tabs,.toolbar{display:none!important}main{padding:0}.view{display:none!important}.view.active{display:block!important}.sheet-wrap{overflow:visible;max-height:none;border:0}body{background:#fff}table.excel{font-size:8px}.cell-input{font-size:8px}}
+
+/* Εβδομαδιαίο: κάθε ημέρα είναι κάθετη στήλη, όπως στο Excel αναφοράς. */
+.weekly-sheet{min-width:1550px}
+.weekly-sheet th:not(.row-label){min-width:195px}
+.weekly-sheet .row-label{width:155px;min-width:155px;vertical-align:middle}
+.weekly-sheet tr.weekly-product-header th,
+.weekly-sheet tr.weekly-product-header td{
+  height:30px;
+  padding:5px 4px;
+  vertical-align:middle;
+  text-align:center;
+  font-size:11px;
+  font-weight:800;
+  color:#a92323;
+  background:#f5f2ed;
+  letter-spacing:.1px;
+}
+.weekly-sheet tr.weekly-product-header.product-brine th,
+.weekly-sheet tr.weekly-product-header.product-brine td{color:#b23b2d}
+.weekly-sheet tr.weekly-product-header.product-salt th,
+.weekly-sheet tr.weekly-product-header.product-salt td{color:#245c35}
+.weekly-sheet tr.weekly-entry-row td{height:28px;min-width:195px;background:#fff}
+.weekly-sheet tr.weekly-entry-row .cell-input{min-height:27px;height:27px;padding:4px 6px;overflow:hidden;white-space:nowrap}
+.weekly-sheet .entry-number{font-size:10px;color:#667085;background:#f7f7f4;padding:0}
+.weekly-sheet tr.product-hydrochloric.weekly-entry-row td{background:#fffdfb}
+.weekly-sheet tr.product-brine.weekly-entry-row td{background:#fffdfb}
+.weekly-sheet tr.product-salt.weekly-entry-row td{background:#fbfdf9}
+@media(max-width:700px){.weekly-sheet th:not(.row-label),.weekly-sheet tr.weekly-entry-row td{min-width:170px}.weekly-sheet .row-label{width:130px;min-width:130px}}
+
+/* v4: autocomplete, τικ αναχώρησης και προβολή πολλών ημερών στο κινητό */
+.mobile-day-picker{display:none!important}
+.entry-with-check{display:grid;grid-template-columns:minmax(0,1fr) 34px;align-items:stretch;height:100%}
+.done-check{display:flex;align-items:center;justify-content:center;border-left:1px solid #c7ccd1;background:#f7f8f8;cursor:pointer;min-width:34px}
+.done-check input{position:absolute;opacity:0;pointer-events:none}
+.done-check span{display:grid;place-items:center;width:24px;height:24px;border:2px solid #8c969f;border-radius:5px;color:transparent;font-size:18px;font-weight:900;line-height:1}
+.done-check input:checked+span{background:#287a44;border-color:#287a44;color:#fff}
+.entry-with-check.completed .cell-input{text-decoration:line-through;color:#68727b;background:#eef7ef}
+.suggestion-box{position:fixed;z-index:1000;max-height:195px;overflow:auto;background:#fff;border:1px solid #8593a0;border-radius:9px;box-shadow:0 10px 28px #0004;padding:4px}
+.suggestion-box[hidden]{display:none}
+.suggestion-box button{display:block;width:100%;padding:10px;text-align:left;border:0;border-radius:6px;background:#fff;font-size:13px;font-weight:800;color:#17212b}
+.suggestion-box button:hover,.suggestion-box button.active{background:#dfeeff}
+.card textarea{text-transform:uppercase;font-size:16px}
+@media(max-width:700px){
+  .topbar{padding:8px 10px}.topbar h1{font-size:1rem}.status{font-size:.68rem;padding:.32rem .45rem}
+  .tabs{padding:4px;gap:2px}.tab{padding:.54rem .62rem;font-size:.76rem}
+  main{padding:4px}
+  .toolbar{gap:5px;margin-bottom:6px}.toolbar button,.toolbar label{font-size:.75rem}.toolbar button{padding:.48rem .55rem}
+  .toolbar input{padding:.42rem;max-width:138px}
+  .sheet-wrap{max-height:calc(100vh - 142px);overflow:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  .weekly-sheet{min-width:950px;width:max-content;table-layout:fixed}
+  .weekly-sheet .row-label{width:76px;min-width:76px;font-size:8px;position:sticky;left:0;z-index:4;background:#f0f0ed}
+  .weekly-sheet th:not(.row-label),.weekly-sheet tr.weekly-entry-row td{display:table-cell!important;width:124px;min-width:124px;max-width:124px}
+  .weekly-sheet [data-day].mobile-visible{display:table-cell!important;width:124px}
+  .weekly-sheet tr.weekly-entry-row td{height:38px}
+  .weekly-sheet tr.weekly-entry-row .cell-input{height:37px;min-height:37px;font-size:14px;padding:6px 5px}
+  .weekly-sheet tr.weekly-product-header th,.weekly-sheet tr.weekly-product-header td{height:33px;font-size:8px;padding:3px 2px}
+  .weekly-sheet thead th{position:sticky;top:0;z-index:3}
+  .weekly-sheet thead .row-label{z-index:6}
+  .entry-with-check{grid-template-columns:minmax(0,1fr) 34px}.done-check{min-width:34px}.done-check span{width:24px;height:24px}
+  .daily-sheet{min-width:1080px}.daily-sheet td{height:44px}.daily-sheet .cell-input{font-size:15px;min-height:43px}
+  button,.file-label,input,select,textarea{touch-action:manipulation}
+}
+@media(max-width:430px){
+  .weekly-sheet{min-width:860px}
+  .weekly-sheet .row-label{width:68px;min-width:68px}
+  .weekly-sheet th:not(.row-label),.weekly-sheet tr.weekly-entry-row td,.weekly-sheet [data-day].mobile-visible{width:113px;min-width:113px;max-width:113px}
+  .weekly-sheet tr.weekly-entry-row .cell-input{font-size:13px;padding:5px 4px}
+}
+
+/* v5: σταθερό autocomplete + εμφανές βελάκι επιλογής */
+.entry-with-check{grid-template-columns:minmax(0,1fr) 30px 34px}
+.picker-button{border:0;border-left:1px solid #c5cbd1;background:#eef3f7;color:#23384d;font-size:18px;font-weight:900;min-width:30px;padding:0;cursor:pointer;touch-action:manipulation}
+.picker-button:active,.picker-button:focus{background:#d6e8f7;outline:2px solid #2d72d9;outline-offset:-2px}
+.daily-input-wrap{display:grid;grid-template-columns:minmax(0,1fr) 32px;height:100%}
+.daily-input-wrap .picker-button{min-width:32px}
+.suggestion-box{z-index:99999;max-height:min(46vh,360px);overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.suggestion-box button{min-height:44px;font-size:15px;padding:11px 12px;touch-action:manipulation}
+@media(max-width:700px){
+  .entry-with-check{grid-template-columns:minmax(0,1fr) 30px 34px}
+  .picker-button{font-size:20px}
+  .suggestion-box{left:6px!important;width:calc(100vw - 12px)!important;max-height:45vh}
+  .suggestion-box button{font-size:16px;min-height:48px}
+}
+
+/* v6: σύνολο βυτίων και αξιόπιστη αυτόματη αποθήκευση λιστών */
+.week-label-wrap{display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center}
+.week-total{display:inline-block;background:#1f3b5b;color:#fff;border-radius:999px;padding:4px 7px;font-size:9px;line-height:1.15;white-space:nowrap}
+.list-save-status{font-size:.82rem;color:#3b6b52;font-weight:700;padding:.4rem .2rem}
+@media(max-width:700px){
+  .week-total{font-size:7px;padding:3px 4px;white-space:normal;max-width:68px}
+  .list-save-status{font-size:.75rem}
+  .card textarea{min-height:260px;font-size:17px;line-height:1.45}
+}
+
+/* v8: καθημερινό, σειρά φορτώσεων και autocomplete μέσα στο κελί */
+.sheet-title{font-weight:900;text-align:center;background:#eef1f3;border:1px solid #bbc3ca;border-bottom:0;padding:8px;letter-spacing:.3px}
+.daily-sheet{min-width:1120px}.daily-sheet th:nth-child(1){width:42px;min-width:42px}.daily-sheet th:nth-child(2){min-width:170px}.daily-sheet th:nth-child(3){min-width:125px}.daily-sheet th:nth-child(4){min-width:190px}.daily-sheet th:nth-child(5){min-width:105px}.daily-sheet th:nth-child(6){min-width:165px}.daily-sheet th:nth-child(7){min-width:120px}.daily-sheet th:nth-child(8){min-width:165px}
+.sequence-sheet{min-width:880px}.sequence-sheet th:nth-child(1){width:42px;min-width:42px}.sequence-sheet th:not(:first-child){min-width:135px}.sequence-sheet td{height:48px}
+.autocomplete-wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 32px;height:100%;overflow:visible}
+.autocomplete-wrap.no-picker{grid-template-columns:1fr}
+.inline-suggestions{position:absolute;left:0;right:0;top:100%;z-index:100000;background:#fff;border:2px solid #2d72d9;border-radius:0 0 8px 8px;box-shadow:0 10px 24px #0004;max-height:240px;overflow:auto;display:none}
+.inline-suggestions.open{display:block}
+.inline-suggestions button{display:block;width:100%;border:0;border-bottom:1px solid #e1e6ea;border-radius:0;background:#fff;text-align:left;padding:10px 12px;min-height:42px;font-size:14px;font-weight:800;color:#17212b}
+.inline-suggestions button:hover,.inline-suggestions button.active{background:#dfeeff}
+.inline-preview{position:absolute;left:7px;right:38px;top:50%;transform:translateY(-50%);pointer-events:none;color:#9aa4ad;font:12px Arial,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:0}
+.autocomplete-wrap .cell-input{position:relative;z-index:1}
+.autocomplete-wrap:focus-within{z-index:100001}
+.completed-row td{background:#eaf6ec!important}.sequence-complete{display:flex;align-items:center;justify-content:center;height:100%}.sequence-complete input{width:24px;height:24px;accent-color:#287a44}
+@media(max-width:700px){
+ .daily-sheet{min-width:930px}.daily-sheet th,.sequence-sheet th{font-size:9px}.daily-sheet .cell-input,.sequence-sheet .cell-input{font-size:14px}
+ .sequence-sheet{min-width:780px}.inline-suggestions{position:fixed;left:6px!important;right:6px!important;top:auto!important;bottom:calc(env(safe-area-inset-bottom) + 6px);max-height:42vh;border-radius:10px}
+ .inline-suggestions button{font-size:16px;min-height:48px}
+}
+
+/* v9: το autocomplete εμφανίζεται δίπλα στο ενεργό κελί και στο κινητό */
+.sheet-wrap{overflow:auto}
+td:focus-within{position:relative;z-index:100002}
+@media(max-width:700px){
+ .inline-suggestions{position:absolute!important;left:0!important;right:0!important;top:100%!important;bottom:auto!important;min-width:230px;max-width:min(82vw,360px);max-height:260px;border-radius:0 0 10px 10px}
+ .daily-sheet .inline-suggestions{left:0!important;right:auto!important;width:min(82vw,360px)}
+}
+\n\n/* v10: πλήρες όνομα πελάτη στο κινητό χωρίς κόψιμο */
+.client-name-input{
+  white-space:normal;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+  line-height:1.15;
+  overflow:hidden;
+  resize:none;
+}
+@media(max-width:700px){
+  .weekly-sheet tr.weekly-entry-row td{height:52px}
+  .weekly-sheet tr.weekly-entry-row .client-name-input{height:51px;min-height:51px;font-size:12px;line-height:1.12;padding:5px 3px}
+  .daily-sheet td:has(.client-name-input){height:60px}
+  .daily-sheet .client-name-input{height:59px;min-height:59px;font-size:14px;line-height:1.15;padding:6px 5px}
+  .inline-preview{white-space:normal;line-height:1.1;max-height:2.2em}
+}
+@media(max-width:430px){
+  .weekly-sheet tr.weekly-entry-row .client-name-input{font-size:11px}
+  .daily-sheet .client-name-input{font-size:13px}
+}
+
+.version-badge{font-size:.58em;font-weight:800;background:#dbeafe;color:#173b63;border-radius:999px;padding:2px 7px;vertical-align:middle;white-space:nowrap}
+
+
+/* v1.5: ένδειξη κοινόχρηστου συγχρονισμού */
+.status[data-kind="online"]{background:#dff5e6;color:#145b2d;border-color:#79c58f}
+.status[data-kind="syncing"]{background:#fff3cd;color:#6b5200;border-color:#e6c85c}
+.status[data-kind="error"]{background:#fde2e2;color:#8b1e1e;border-color:#df8c8c}
+.status[data-kind="local"]{background:#e8eef5;color:#34495e}
+
+/* v2.0: ρυθμίσεις και έλεγχος κοινόχρηστης σύνδεσης */
+.settings-card{max-width:820px;margin:0 auto}
+.settings-field{display:block;font-weight:800;margin:14px 0 6px}
+.settings-field>input,.key-row input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:12px;border:1px solid #aeb8c2;border-radius:9px;font-size:15px;background:#fff}
+.key-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+.key-row button{min-height:44px}
+.connection-result{margin-top:14px;padding:12px 14px;border:1px solid #b7c1cb;border-radius:10px;background:#eef2f5;font-weight:800;overflow-wrap:anywhere}
+.connection-result[data-kind="online"]{background:#e2f6e8;border-color:#72bb87;color:#145b2d}
+.connection-result[data-kind="error"]{background:#fde7e7;border-color:#dc8d8d;color:#8b1e1e}
+.connection-result[data-kind="testing"]{background:#fff4cf;border-color:#dec061;color:#6b5200}
+@media(max-width:700px){.settings-card{padding:14px}.key-row{grid-template-columns:1fr}.key-row button{width:100%}.settings-field>input,.key-row input{font-size:16px}}
+
+
+/* v2.1: λειτουργικό autocomplete, αντιγραφή/επικόλληση και αλφαβητικές λίστες */
+.cell-input{-webkit-user-select:text;user-select:text;touch-action:manipulation}
+.inline-preview{opacity:.42}
+.inline-suggestions button{cursor:pointer;-webkit-user-select:none;user-select:none}
+.toolbar [data-copy-cell],.toolbar [data-paste-cell]{white-space:nowrap}
+@media(max-width:700px){
+ .toolbar [data-copy-cell],.toolbar [data-paste-cell]{min-height:44px;padding:8px 10px;font-size:14px}
+}
+
+/* v2.3: κινητό, κυλιόμενες λίστες, συμπαγής εβδομάδα και πλωτά εργαλεία */
+.inline-suggestions{touch-action:pan-y;overscroll-behavior:contain;overflow-y:auto!important;-webkit-overflow-scrolling:touch}
+.inline-suggestions button{touch-action:pan-y}
+.floating-tools{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:100010;display:flex;gap:7px;background:#1f3b5be8;padding:7px;border-radius:14px;box-shadow:0 6px 22px #0005}
+.floating-tools button{width:46px;height:46px;padding:0;font-size:21px;border-radius:10px}
+.weekly-sheet.fit-week{width:100%;min-width:760px;table-layout:fixed}
+.weekly-sheet.fit-week .row-label{width:72px;min-width:72px}
+.weekly-sheet.fit-week th:not(.row-label),.weekly-sheet.fit-week td{width:auto!important;min-width:0!important;max-width:none!important}
+.weekly-sheet.fit-week .cell-input{font-size:10px!important;padding:3px 2px!important}
+.weekly-sheet.fit-week .picker-button{min-width:22px;width:22px;font-size:14px}
+.weekly-sheet.fit-week .entry-with-check{grid-template-columns:minmax(0,1fr) 22px 27px}
+.weekly-sheet.fit-week .done-check{min-width:27px}.weekly-sheet.fit-week .done-check span{width:20px;height:20px;font-size:13px}
+@media(max-width:700px){
+  body{width:100%;overflow-x:hidden}
+  .topbar,.tabs,main{width:100%;max-width:none}
+  .floating-tools{right:8px;bottom:calc(8px + env(safe-area-inset-bottom))}
+  .inline-suggestions{max-height:55vh!important;overflow-y:scroll!important}
+  .weekly-sheet.fit-week{min-width:100%;width:100%;font-size:7px}
+  .weekly-sheet.fit-week .row-label{width:46px;min-width:46px;font-size:6px}
+  .weekly-sheet.fit-week th{font-size:6px;padding:2px 1px}
+  .weekly-sheet.fit-week tr.weekly-entry-row td{height:35px}
+  .weekly-sheet.fit-week tr.weekly-entry-row .client-name-input{height:34px;min-height:34px;font-size:7px!important;line-height:1.05;padding:2px 1px!important}
+  .weekly-sheet.fit-week .picker-button{min-width:15px;width:15px;font-size:10px}
+  .weekly-sheet.fit-week .entry-with-check{grid-template-columns:minmax(0,1fr) 15px 18px}
+  .weekly-sheet.fit-week .done-check{min-width:18px}.weekly-sheet.fit-week .done-check span{width:15px;height:15px;font-size:9px}
+}
+
+
+/* v2.4: σωστή προσαρμογή στο οπτικό πλάτος του κινητού κατά το pinch zoom */
+html{min-width:100%;background:var(--bg)}
+body{min-width:var(--app-visual-width,100%)}
+body.visual-zoom-out .topbar,
+body.visual-zoom-out .tabs,
+body.visual-zoom-out main{width:var(--app-visual-width,100%);max-width:none}
+body.visual-zoom-out .sheet-wrap{width:100%;max-width:none}
+
+/* Η αυτόματη συμπαγής προβολή χρησιμοποιεί τους ίδιους κανόνες με το κουμπί «Όλη η εβδομάδα». */
+.weekly-sheet.auto-fit-week{width:100%;min-width:760px;table-layout:fixed}
+.weekly-sheet.auto-fit-week .row-label{width:72px;min-width:72px}
+.weekly-sheet.auto-fit-week th:not(.row-label),
+.weekly-sheet.auto-fit-week td{width:auto!important;min-width:0!important;max-width:none!important}
+.weekly-sheet.auto-fit-week .cell-input{font-size:10px!important;padding:3px 2px!important}
+.weekly-sheet.auto-fit-week .picker-button{min-width:22px;width:22px;font-size:14px}
+.weekly-sheet.auto-fit-week .entry-with-check{grid-template-columns:minmax(0,1fr) 22px 27px}
+.weekly-sheet.auto-fit-week .done-check{min-width:27px}
+.weekly-sheet.auto-fit-week .done-check span{width:20px;height:20px;font-size:13px}
+
+@media(max-width:700px){
+  body.visual-zoom-out{overflow-x:hidden}
+  .weekly-sheet.auto-fit-week{min-width:100%;width:100%;font-size:7px}
+  .weekly-sheet.auto-fit-week .row-label{width:46px;min-width:46px;font-size:6px}
+  .weekly-sheet.auto-fit-week th{font-size:6px;padding:2px 1px}
+  .weekly-sheet.auto-fit-week tr.weekly-entry-row td{height:35px}
+  .weekly-sheet.auto-fit-week tr.weekly-entry-row .client-name-input{height:34px;min-height:34px;font-size:7px!important;line-height:1.05;padding:2px 1px!important}
+  .weekly-sheet.auto-fit-week .picker-button{min-width:15px;width:15px;font-size:10px}
+  .weekly-sheet.auto-fit-week .entry-with-check{grid-template-columns:minmax(0,1fr) 15px 18px}
+  .weekly-sheet.auto-fit-week .done-check{min-width:18px}
+  .weekly-sheet.auto-fit-week .done-check span{width:15px;height:15px;font-size:9px}
+}
+
+/* v2.5: σταθερή και καθαρή προβολή στο iPhone σε zoom out / zoom in.
+   Στο zoom out εμφανίζεται καθαρή επισκόπηση 7 ημερών χωρίς τα κουμπιά να κλέβουν χώρο.
+   Στο zoom in διατηρούνται μεγάλα, επεξεργάσιμα κελιά με οριζόντια κύλιση. */
+html,body{width:100%;max-width:100%;}
+body{min-width:0!important;}
+body.visual-zoom-out .topbar,
+body.visual-zoom-out .tabs,
+body.visual-zoom-out main{width:100%!important;max-width:100%!important;}
+body.visual-zoom-out .sheet-wrap{width:100%!important;max-width:100%!important;overflow-x:hidden;}
+
+@media(max-width:700px){
+  /* Επισκόπηση ολόκληρης εβδομάδας: ονόματα σε 2 γραμμές, χωρίς βελάκια/τικ. */
+  body.zoom-overview .weekly-sheet{
+    width:100%!important;
+    min-width:100%!important;
+    table-layout:fixed!important;
+  }
+  body.zoom-overview .weekly-sheet .row-label{
+    width:48px!important;min-width:48px!important;max-width:48px!important;
+    position:static!important;font-size:7px!important;
+  }
+  body.zoom-overview .weekly-sheet th:not(.row-label),
+  body.zoom-overview .weekly-sheet tr.weekly-entry-row td{
+    width:auto!important;min-width:0!important;max-width:none!important;
+  }
+  body.zoom-overview .weekly-sheet .entry-with-check{
+    display:block!important;height:100%!important;
+  }
+  body.zoom-overview .weekly-sheet .picker-button,
+  body.zoom-overview .weekly-sheet .done-check{
+    display:none!important;
+  }
+  body.zoom-overview .weekly-sheet tr.weekly-entry-row td{height:44px!important;}
+  body.zoom-overview .weekly-sheet tr.weekly-entry-row .client-name-input{
+    display:block!important;
+    width:100%!important;
+    height:43px!important;min-height:43px!important;
+    padding:4px 2px!important;
+    font-size:9px!important;line-height:1.08!important;font-weight:700!important;
+    white-space:normal!important;overflow:hidden!important;overflow-wrap:anywhere!important;
+    text-align:left!important;
+  }
+  body.zoom-overview .weekly-sheet tr.weekly-product-header th,
+  body.zoom-overview .weekly-sheet tr.weekly-product-header td{
+    height:34px!important;font-size:7px!important;line-height:1.05!important;padding:3px 1px!important;
+    overflow-wrap:anywhere!important;
+  }
+  body.zoom-overview .weekly-sheet thead th{position:static!important;font-size:7px!important;padding:3px 1px!important;}
+  body.zoom-overview .floating-tools{display:none!important;}
+
+  /* Μεγέθυνση: ευανάγνωστα κελιά και κύλιση, χωρίς επικάλυψη από sticky πρώτη στήλη. */
+  body.zoom-detail .sheet-wrap{overflow:auto!important;-webkit-overflow-scrolling:touch;}
+  body.zoom-detail .weekly-sheet{min-width:1500px!important;width:max-content!important;table-layout:fixed!important;}
+  body.zoom-detail .weekly-sheet .row-label{
+    position:static!important;width:92px!important;min-width:92px!important;max-width:92px!important;
+  }
+  body.zoom-detail .weekly-sheet th:not(.row-label),
+  body.zoom-detail .weekly-sheet tr.weekly-entry-row td{
+    width:190px!important;min-width:190px!important;max-width:190px!important;
+  }
+  body.zoom-detail .weekly-sheet tr.weekly-entry-row td{height:54px!important;}
+  body.zoom-detail .weekly-sheet tr.weekly-entry-row .client-name-input{
+    height:53px!important;min-height:53px!important;font-size:16px!important;line-height:1.18!important;
+    padding:7px 6px!important;white-space:normal!important;overflow-wrap:anywhere!important;
+  }
+  body.zoom-detail .weekly-sheet .entry-with-check{grid-template-columns:minmax(0,1fr) 34px 40px!important;}
+  body.zoom-detail .weekly-sheet .picker-button{min-width:34px!important;width:34px!important;}
+  body.zoom-detail .weekly-sheet .done-check{min-width:40px!important;}
+}
+\n/* v2.7: κινητό — δείχνει από τη σημερινή ημέρα και μετά, χωρίς διαγραφή δεδομένων. */
+.weekly-sheet .today-day{background:#eef8ff!important;box-shadow:inset 3px 0 0 #1976d2,inset -3px 0 0 #1976d2}
+@media(max-width:700px){
+  .weekly-sheet.current-week .past-day{display:none!important}
+  .weekly-sheet.current-week{min-width:max-content!important;width:max-content!important}
+  .weekly-sheet.current-week th:not(.row-label),
+  .weekly-sheet.current-week tr.weekly-entry-row td{min-width:210px!important;width:210px!important;max-width:210px!important}
+  .weekly-sheet.current-week .row-label{position:sticky!important;left:0!important;z-index:8!important}
+  .daily-sheet .inline-suggestions{z-index:200000!important;max-height:46vh!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important}
+}
+
+/* v2.8 — καθημερινό χωρίς μεταφορέα, με επιλογή ημερομηνίας και βάρδιας */
+.daily-sheet{min-width:1040px}
+.daily-sheet th:nth-child(1){width:42px;min-width:42px}
+.daily-sheet th:nth-child(2){min-width:180px}
+.daily-sheet th:nth-child(3){min-width:135px}
+.daily-sheet th:nth-child(4){min-width:105px}
+.daily-sheet th:nth-child(5){min-width:225px}
+.daily-sheet th:nth-child(6){min-width:125px}
+.daily-sheet th:nth-child(7){min-width:175px}
+.date-shift-td{padding:4px!important}
+.date-shift-controls{display:grid;grid-template-columns:minmax(132px,1fr) minmax(96px,.75fr);gap:5px;align-items:center;height:100%}
+.daily-date-input,.daily-shift-select,.daily-time-input{box-sizing:border-box;width:100%;min-height:42px;border:1px solid #b6c1cb;border-radius:7px;background:#fff;padding:6px;font:inherit;color:#18232d}
+.daily-shift-select{font-weight:700}
+.daily-time-input{border:0;border-radius:0;min-height:48px;padding:7px}
+@media(max-width:700px){
+ .daily-sheet{min-width:900px}
+ .daily-sheet th:nth-child(2){min-width:165px}
+ .daily-sheet th:nth-child(3){min-width:125px}
+ .daily-sheet th:nth-child(5){min-width:205px}
+ .date-shift-controls{grid-template-columns:120px 90px;gap:4px}
+ .daily-date-input,.daily-shift-select,.daily-time-input{font-size:14px;min-height:44px}
+}
+
+
+/* v2.9 — σύνολο βυτίων ανά ημέρα */
+.day-heading{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.15}
+.day-heading .day-total{display:inline-flex;align-items:center;justify-content:center;margin-top:3px;padding:3px 7px;border-radius:999px;background:#23466d;color:#fff;font-size:clamp(9px,1.8vw,12px);font-weight:800;white-space:nowrap}
+#weeklyDays th.today-day .day-total{background:#198754}
+#weeklyTable.fit-week .day-heading .day-total{font-size:8px;padding:2px 4px}
+@media(max-width:700px){#weeklyDays th{min-height:76px}.day-heading{gap:3px}.day-heading .day-total{font-size:10px;padding:3px 6px}}
+
+/* v3.0 — σειρά πώλησης δεξαμενών */
+.sales-order-wrap{max-width:980px;margin:0 auto;padding:8px}
+.sales-order-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.sales-order-row{display:grid;grid-template-columns:52px minmax(180px,1fr) auto;align-items:center;gap:10px;padding:10px;border:2px solid #b8c3ce;border-radius:14px;background:#fff;transition:background .2s,border-color .2s,box-shadow .2s,transform .2s}
+.sales-order-number{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:999px;background:#e9eff5;color:#1f3b5b;font-weight:900;font-size:18px}
+.sales-order-row .input-wrap{min-width:0}
+.sales-order-row .client-name-input,.sales-order-row input[type=text]{min-height:52px;font-size:20px;font-weight:800;border:0;background:transparent;padding:8px 10px;white-space:normal;overflow-wrap:anywhere}
+.sales-order-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.sales-order-controls button{min-height:44px}
+.order-move{width:44px;padding:0;font-size:21px}
+.sales-order-done-btn{background:#23466d;color:#fff;border-color:#23466d;font-weight:900}
+.sales-order-remove{width:44px;padding:0;color:#a52b2b}
+.sales-order-current{background:#fff3a8;border-color:#e5a400;box-shadow:0 0 0 4px rgba(229,164,0,.18);transform:scale(1.005)}
+.sales-order-current .sales-order-number{background:#e5a400;color:#111}
+.sales-order-current .sales-order-done-btn{background:#198754;border-color:#198754}
+.sales-order-done{background:#e7f5eb;border-color:#83c595;opacity:.72}
+.sales-order-done .client-name-input{text-decoration:line-through}
+.sales-order-empty{text-align:center;padding:22px;border:2px dashed #aeb9c4;border-radius:12px;color:#5d6975;font-weight:700}
+.sales-order-hint{max-width:980px;margin:8px auto 4px}
+@media(max-width:700px){
+ .sales-order-wrap{padding:6px 4px}
+ .sales-order-row{grid-template-columns:42px minmax(0,1fr);gap:7px;padding:8px}
+ .sales-order-number{width:36px;height:36px;font-size:16px}
+ .sales-order-controls{grid-column:1/-1;display:grid;grid-template-columns:44px 44px minmax(150px,1fr) 44px;width:100%}
+ .sales-order-controls button{margin:0;min-height:46px;padding:6px}
+ .sales-order-row .client-name-input,.sales-order-row input[type=text]{font-size:18px;min-height:50px}
+ .sales-order-current{box-shadow:0 0 0 3px rgba(229,164,0,.22)}
+}
+
+
+/* v3.1 — υπολογισμός σειράς πώλησης δεξαμενών */
+.sales-order-calculator{display:block;padding:12px}
+.sales-order-header{display:grid;grid-template-columns:48px minmax(180px,1fr);align-items:center;gap:10px}
+.sales-order-inputs{display:grid;grid-template-columns:repeat(3,minmax(150px,1fr));gap:8px;margin-top:10px}
+.sales-metric-field{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:900;color:#34485c}
+.sales-metric-field input{width:100%;min-height:46px;border:1px solid #aab6c2;border-radius:9px;padding:8px;font-size:18px;font-weight:800;background:#fff}
+.sales-order-metrics{display:grid;grid-template-columns:repeat(5,minmax(110px,1fr));gap:7px;margin-top:10px}
+.sales-metric-box{display:grid;grid-template-columns:1fr auto;align-items:end;gap:2px 6px;padding:8px;border:1px solid #bdc7d1;border-radius:9px;background:#f7f9fb}
+.sales-metric-box span{grid-column:1/-1;font-size:10px;font-weight:900;color:#556575}
+.sales-metric-box strong{font-size:19px;color:#1f3b5b}
+.sales-metric-box small{font-size:11px;font-weight:800;color:#667686}
+.sales-order-calculator .sales-order-controls{margin-top:10px}
+.sales-order-current .sales-metric-box{background:#fffbe3;border-color:#e5b92e}
+.sales-order-done .sales-metric-box{background:#eef8f1}
+@media(max-width:700px){
+ .sales-order-calculator{padding:9px}
+ .sales-order-header{grid-template-columns:40px minmax(0,1fr)}
+ .sales-order-inputs{grid-template-columns:1fr 1fr;gap:7px}
+ .sales-order-inputs .sales-metric-field:first-child{grid-column:1/-1}
+ .sales-order-metrics{grid-template-columns:1fr 1fr;gap:6px}
+ .sales-order-metrics .sales-metric-box:last-child{grid-column:1/-1}
+ .sales-metric-field input{font-size:17px;min-height:48px}
+ .sales-metric-box strong{font-size:17px}
+ .sales-order-calculator .sales-order-controls{grid-column:auto}
+}
+
+
+/* v3.2 — πρόγραμμα εργασιών και αναλύσεων */
+.work-program-toolbar select{min-height:44px;border:1px solid #aab6c2;border-radius:9px;background:#fff;padding:7px 10px;font:inherit;font-weight:800}
+.work-program-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.work-card{background:#fff;border:1px solid #bdc7d1;border-radius:14px;padding:12px;box-shadow:0 2px 8px rgba(31,59,91,.08)}
+.work-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}.work-card-head h2{margin:0;font-size:20px;color:#1f3b5b}
+.task-list{display:grid;gap:8px}.task-row{display:grid;align-items:center;gap:7px;padding:7px;border:1px solid #cad2da;border-radius:10px;background:#f8fafc}.loading-task{grid-template-columns:36px minmax(130px,1fr) minmax(150px,1.3fr) 42px}.manual-task{grid-template-columns:36px minmax(0,1fr) 42px}
+.task-row>input[type=checkbox]{width:28px;height:28px}.task-row>input[type=text]{width:100%;min-height:46px;border:1px solid #aeb9c4;border-radius:8px;padding:8px 10px;font:inherit;font-size:17px;background:#fff}.task-remove{width:42px;min-height:42px;padding:0;color:#a52b2b}.task-done{background:#e7f5eb;opacity:.75}.task-done input[type=text]{text-decoration:line-through}
+.analysis-card{margin-top:12px}.shift-badge{display:inline-flex;padding:6px 10px;border-radius:999px;background:#23466d;color:#fff;font-weight:800}.analysis-schedule{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.analysis-slot{border:2px solid #b8c3ce;border-radius:12px;overflow:hidden;background:#f8fafc}.analysis-slot-head{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:#23466d;color:#fff}.analysis-slot-head strong{font-size:22px}.analysis-slot-head span{font-weight:800}.analysis-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:9px}.analysis-result{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:900;color:#34485c}.analysis-result textarea{width:100%;min-height:54px;resize:vertical;border:1px solid #aab6c2;border-radius:8px;padding:9px;font:inherit;font-size:16px;background:#fff;color:#18232d}
+@media(max-width:700px){.work-program-grid{grid-template-columns:1fr}.work-card{padding:9px}.work-card-head h2{font-size:18px}.loading-task{grid-template-columns:34px minmax(0,1fr) 42px}.loading-task>input:nth-of-type(3){grid-column:2/3}.analysis-schedule{grid-template-columns:1fr}.analysis-grid{grid-template-columns:1fr 1fr}.analysis-result textarea{font-size:16px;min-height:58px}.work-program-toolbar label{width:auto}}
+
+/* v3.3 — ειδικές μετρήσεις, έτοιμες εργασίες και ημερολόγιο βάρδιας */
+.manual-task{grid-template-columns:36px minmax(170px,.8fr) minmax(220px,1.4fr) 42px}
+.task-preset-select{width:100%;min-height:46px;border:1px solid #aeb9c4;border-radius:8px;background:#fff;padding:8px;font:inherit;font-weight:800;color:#20364a}
+.analysis-result{border:1px solid #c6d0da;border-radius:10px;background:#fff;padding:8px;gap:7px}
+.analysis-name{font-size:15px;color:#20364a}
+.analysis-measure{display:flex;flex-direction:column;gap:3px}
+.analysis-measure>span{font-size:11px;font-weight:900;color:#586a7c}
+.analysis-measure input,.shift-log-card textarea{width:100%;border:1px solid #aab6c2;border-radius:8px;padding:9px;font:inherit;font-size:16px;background:#fff;color:#18232d;transition:background .15s,border-color .15s,box-shadow .15s}
+.completed-field{background:#dcf7e4!important;border-color:#2f9651!important;box-shadow:inset 0 0 0 1px #2f9651}
+.shift-log-card{margin-top:12px}.shift-log-card textarea{resize:vertical;min-height:110px}
+@media(max-width:700px){.manual-task{grid-template-columns:34px minmax(0,1fr) 42px}.task-preset-select{grid-column:2/3}.manual-task>input[type=text]{grid-column:2/3}.analysis-grid{grid-template-columns:1fr}.analysis-result{padding:9px}}
+
+/* v3.4 — σωστές μονάδες, R-201 σε κάθε ώρα και πρόοδος αναλύσεων */
+.analysis-result.analysis-complete{background:#e5f7ea;border-color:#2f9651;box-shadow:inset 0 0 0 1px #2f9651}
+.analysis-result.analysis-complete .analysis-name{color:#176b34}
+.analysis-slot.analysis-slot-complete{border-color:#2f9651;box-shadow:0 0 0 2px rgba(47,150,81,.15)}
+.analysis-slot.analysis-slot-complete .analysis-slot-head{background:#23743d}
+.analysis-progress{font-size:13px;font-weight:900;white-space:nowrap}
+
+
+/* v3.5 — καθαρή εμφάνιση φορτώσεων σε κινητό και επιλογή δεξαμενής */
+.loading-task{grid-template-columns:36px minmax(0,1fr) minmax(0,1fr) minmax(0,.9fr) 42px;align-items:end}
+.loading-field{display:flex;min-width:0;flex-direction:column;gap:4px;font-size:11px;font-weight:900;color:#53677b}
+.loading-field>span{padding-left:2px}
+.loading-field .autocomplete-wrap,.loading-field>input{width:100%;min-width:0}
+.loading-field>input{min-height:46px;border:1px solid #aeb9c4;border-radius:8px;padding:8px 10px;font:inherit;font-size:17px;background:#fff;color:#18232d}
+.loading-field .cell-input{font-size:17px;color:#18232d;opacity:1;-webkit-text-fill-color:#18232d}
+.loading-field textarea.cell-input{min-height:48px;height:auto;overflow:visible;white-space:normal;word-break:break-word}
+@media(max-width:700px){
+ .loading-task{grid-template-columns:34px minmax(0,1fr) 42px;align-items:start}
+ .loading-task>input[type=checkbox]{grid-column:1;grid-row:1;margin-top:22px}
+ .loading-company-field,.loading-tanker-field,.loading-tank-field{grid-column:2/4;width:100%}
+ .loading-company-field{grid-row:1}.loading-tanker-field{grid-row:2}.loading-tank-field{grid-row:3}
+ .loading-task>.task-remove{grid-column:3;grid-row:4;justify-self:end}
+ .loading-field .autocomplete-wrap{display:grid;grid-template-columns:minmax(0,1fr) 54px}
+ .loading-field .cell-input,.loading-field>input{font-size:18px;min-height:52px}
+ .loading-field textarea.cell-input{min-height:54px}
+}
+
+/* v3.6 — Ενσωματωμένη εφαρμογή δεξαμενών */
+.embedded-app-wrap{width:100%;border:1px solid #c7d2df;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 2px 10px rgba(20,45,75,.08)}
+.embedded-tank-app{display:block;width:100%;height:1500px;border:0;background:#fff}
+@media (max-width:700px){.embedded-app-wrap{border-radius:12px}.embedded-tank-app{height:1850px}}
+
+/* v3.7 — ενσωματωμένη εφαρμογή δεξαμενών */
+.embedded-app-wrap{width:100%;min-height:78vh;border:1px solid #b9c6d3;border-radius:16px;overflow:hidden;background:#fff}
+.embedded-tank-app{display:block;width:100%;height:78vh;min-height:720px;border:0;background:#fff}
+@media(max-width:700px){.embedded-app-wrap{min-height:82vh;border-radius:10px}.embedded-tank-app{height:82vh;min-height:760px}}
+
+/* Kapachim Calendar v1.1 — fixed Greek numeric date entry */
+.work-date-label{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.work-date-wrap{position:relative;display:inline-flex;align-items:center;min-width:210px;border:1px solid #aab6c2;border-radius:9px;background:#fff;overflow:hidden}
+#workProgramDateDisplay{width:165px;min-height:44px;border:0;background:transparent;padding:7px 10px;font:inherit;font-weight:800;letter-spacing:.04em}
+#workProgramDateDisplay:focus{outline:2px solid #2f7de1;outline-offset:-2px}
+.date-picker-button{width:44px;min-width:44px;min-height:44px;border:0;border-left:1px solid #d6dee6;border-radius:0;background:#eef4fa;padding:0;font-size:18px}
+.native-date-picker{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;right:0;bottom:0}
+@media(max-width:700px){.work-date-label{width:100%;justify-content:space-between}.work-date-wrap{min-width:0;flex:1}.work-date-wrap #workProgramDateDisplay{width:calc(100% - 44px)}}
+
+/* Kapachim Calendar v2: εβδομαδιαίος υπολογισμός παραγωγής */
+.weekly-production-planner{background:#fff;border:1px solid #c9d5df;border-radius:14px;padding:14px;margin-bottom:14px;box-shadow:0 2px 8px #17324d12}
+.planner-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.planner-title-row h2{margin:0;color:#1f3b5b;font-size:1.15rem}
+.production-tank-grid{display:grid;grid-template-columns:repeat(6,minmax(120px,1fr));gap:7px;margin-bottom:10px}.production-tank-card{border:1px solid #ccd7df;border-radius:10px;padding:8px;background:#f8fafb}.production-tank-card h3{margin:0 0 6px;text-align:center;color:#1f3b5b}.production-tank-card label{display:block;font-size:.72rem;font-weight:800;color:#536475;margin-top:5px}.production-tank-card input{width:100%;box-sizing:border-box;padding:7px;border:1px solid #aebbc6;border-radius:7px;font-size:15px;background:#fff}.production-tank-card .tank-small{font-size:.72rem;color:#667786;margin-top:5px;line-height:1.35}
+.production-controls{display:grid;grid-template-columns:1.1fr 1.5fr repeat(3,1fr);gap:8px;align-items:stretch}.production-controls label,.production-kpi,.balance-card{border:1px solid #ccd7df;border-radius:10px;padding:8px;background:#f7fafc}.production-controls label{font-size:.75rem;font-weight:800;color:#536475}.production-controls input{width:100%;box-sizing:border-box;margin-top:5px;padding:8px;border:1px solid #aebbc6;border-radius:7px;font-size:15px}.production-kpi,.balance-card{display:flex;flex-direction:column;justify-content:center}.production-kpi span,.balance-card span{font-size:.72rem;color:#607181;font-weight:700}.production-kpi strong,.balance-card strong{font-size:1.05rem;color:#1f3b5b;margin-top:3px}
+.weekly-balance-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.production-advice{margin-top:8px;border-radius:10px;padding:11px 12px;font-weight:800;background:#eef4f8;color:#1f3b5b;border:1px solid #c8d7e3}.production-advice.ok{background:#eaf7ee;color:#23643a;border-color:#b9dfc5}.production-advice.warn{background:#fff5dc;color:#8a5a00;border-color:#efd28b}.production-advice.danger{background:#fdecec;color:#9c2f2f;border-color:#efbcbc}
+.day-balance-wrap{overflow:auto;margin-top:8px}.day-balance-table{width:100%;border-collapse:collapse;min-width:580px;font-size:.82rem}.day-balance-table th,.day-balance-table td{border:1px solid #d5dde3;padding:7px;text-align:center}.day-balance-table th{background:#1f3b5b;color:#fff}.stock-ok{color:#24703e;font-weight:800}.stock-warn{color:#9a6400;font-weight:800}.stock-danger{color:#a92c2c;font-weight:800}
+@media(max-width:700px){.weekly-production-planner{padding:9px;margin:4px 0 10px}.planner-title-row{align-items:flex-start}.planner-title-row h2{font-size:1rem}.planner-title-row button{font-size:.7rem;padding:.5rem}.production-tank-grid{grid-template-columns:repeat(2,1fr);gap:6px}.production-controls{grid-template-columns:1fr 1fr}.production-controls label:nth-child(2){grid-column:1/-1}.weekly-balance-grid{grid-template-columns:1fr 1fr}.production-kpi strong,.balance-card strong{font-size:.95rem}}
+
+/* Εβδομαδιαίος πίνακας παραγωγής v2.2 */
+.simple-tank-table-wrap{overflow-x:auto;max-width:100%;margin:10px 0 18px}
+.simple-week-table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+.simple-week-table th,.simple-week-table td{border:1px solid #d7e0ea;padding:9px 7px;text-align:center}
+.simple-week-table thead th{background:#1f3b5b;color:white}
+.simple-week-table tbody tr:nth-child(even){background:#f5f8fc}
+.simple-week-table tfoot{background:#eaf2fb;font-weight:700}
+.weekly-compact-input{width:100%;max-width:105px;min-width:62px;box-sizing:border-box;border:1px solid #aebfd2;border-radius:8px;padding:9px 5px;text-align:center;background:#fff8bd;font-size:16px}
+.simple-production-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0}
+.simple-production-controls label{display:flex;flex-direction:column;gap:7px;font-weight:700}
+.simple-production-controls input{width:100%;min-width:0;box-sizing:border-box;padding:12px;border:1px solid #bdcbdc;border-radius:9px;background:#fff8bd;font-size:16px}
+.now-date-row{display:flex;gap:8px}.now-date-row button{white-space:nowrap;background:#1f3b5b;color:white;border:0;border-radius:9px;padding:0 16px;font-weight:700}
+.d3-toggle{display:block;font-size:11px;font-weight:normal;white-space:nowrap;margin-top:5px}
+.weekly-production-planner h3{margin:18px 0 6px}
+
+/* Excel-based weekly production summary */
+.weekly-excel-panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px;margin:16px 0}.weekly-excel-panel{background:#f4f8fc;border:1px solid #cad8e7;border-radius:12px;padding:14px;margin:12px 0}.weekly-excel-panel h3{margin:0 0 12px;color:#1e3b5d}.weekly-excel-panel label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;flex-wrap:wrap}.weekly-excel-panel input{max-width:175px;min-height:42px;border:1px solid #b8c9dc;border-radius:8px;padding:7px;font-size:16px}.excel-metric{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #dce5ed}.excel-metric strong{color:#1c4168;white-space:nowrap}
+
+/* Excel-faithful weekly sheet; the green cells are the only editable quantities */
+.excel-dashboard{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(230px,.9fr) minmax(230px,.9fr);gap:12px;align-items:start;margin:14px 0}.excel-sheet-box{background:#fff;border:1px solid #b8c7d9;border-radius:8px;overflow:hidden;min-width:0;box-shadow:0 1px 3px #10283d14}.excel-sheet-box h3{background:#203d5d;color:#fff;padding:11px 13px;margin:0;font-size:15px}.excel-sheet-box h3:not(:first-child){margin-top:14px}.excel-tanks{grid-column:1}.excel-production{grid-column:2}.excel-tankers{grid-column:3}.excel-days{grid-column:1}.excel-24h{grid-column:2}.excel-summary{grid-column:3}.excel-scroll{overflow-x:auto}.excel-grid{width:100%;border-collapse:collapse;font-size:13px}.excel-grid th,.excel-grid td{border:1px solid #d3deea;padding:9px 7px;text-align:center;white-space:normal}.excel-grid thead th{background:#eaf1f8;color:#203d5d}.excel-grid tfoot th{background:#e4edf6}.excel-grid input.weekly-compact-input,.excel-rows input:not([type=checkbox]){background:#fff8bb!important;border:1px solid #b8a95d;border-radius:5px;min-width:0;max-width:100%;box-sizing:border-box;padding:9px;font-size:16px}.excel-grid input.weekly-compact-input{width:85px}.excel-rows{padding:10px 12px}.excel-rows>div,.excel-rows>label{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #e3eaf2;font-size:13px;flex-wrap:wrap}.excel-rows strong{color:#183d63;white-space:nowrap}.excel-rows input[type=date],.excel-rows input[type=number]{width:155px}.excel-rows input[type=datetime-local]{width:205px}.excel-rows .now-date-row{display:flex;flex-wrap:wrap;gap:6px}.excel-rows .now-date-row button{background:#203d5d;color:white;border:0;border-radius:6px;padding:8px 12px}.excel-final{background:#e9f6e8;font-weight:bold}.excel-grid .d3-toggle{display:block;font-size:11px;font-weight:normal}.excel-grid .d3-toggle input{width:auto}.weekly-production-planner .production-advice{margin-top:14px}@media(max-width:1150px){.excel-dashboard{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.excel-tanks,.excel-days{grid-column:1/-1}.excel-production,.excel-24h{grid-column:1}.excel-tankers,.excel-summary{grid-column:2}}@media(max-width:620px){.excel-dashboard{display:flex;flex-direction:column}.excel-sheet-box{width:100%}.excel-grid{min-width:560px}.excel-rows>div,.excel-rows>label{font-size:14px}.excel-tanks .excel-grid{min-width:650px}}
+
+/* v2.6: one full-width tank spreadsheet and one full-width weekly schedule */
+.excel-dashboard{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.excel-tanks,.excel-days{grid-column:1/-1!important}
+.excel-production,.excel-24h{grid-column:1!important}
+.excel-tankers,.excel-summary{grid-column:2!important}
+.excel-tanks .excel-grid{min-width:640px}
+.excel-tanks .excel-grid th,.excel-tanks .excel-grid td{padding:10px 7px}
+.excel-tanks .excel-grid input.weekly-compact-input{width:95px}
+.excel-production .now-date-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.excel-production .now-date-row button{min-height:44px;cursor:pointer}
+@media(max-width:720px){.excel-dashboard{display:flex!important;flex-direction:column!important}.excel-sheet-box{width:100%}.excel-tanks .excel-grid{min-width:640px}.excel-days .excel-grid{min-width:460px}}
+
+/* v2.7: production first, then tanks, then the other panels */
+.excel-dashboard{display:flex!important;flex-direction:column!important}
+.excel-dashboard>.excel-sheet-box{width:100%;grid-column:auto!important}
+.excel-production{order:0}.excel-tanks{order:1}.excel-days{order:2}.excel-tankers{order:3}.excel-24h{order:4}.excel-summary{order:5}
+.excel-tanks .excel-grid{min-width:1050px}
+.excel-tanks .excel-grid td[id^="wp-"]{font-variant-numeric:tabular-nums}
+.weekly-actions{display:flex;justify-content:flex-end;margin:8px 0}
+.weekly-actions button{background:#a83131;color:white;border:0;border-radius:8px;padding:12px 18px;font-weight:700;cursor:pointer}
+.excel-rows input[type=datetime-local]{width:min(100%,310px);min-height:48px;font-size:17px;color:#102b48}
+.excel-rows .now-date-row{width:100%;align-items:center}
+.excel-rows .now-date-row button{min-height:48px}
+
+.kc-simple{background:#fff;border:1px solid #b7c9dc;border-radius:12px;padding:14px;margin:12px 0 18px}.kc-simple h3{margin:0 0 8px;background:#203d5d;color:white;padding:12px;border-radius:8px}.kc-simple p{font-size:14px}.kc-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.kc-fields label{font-size:13px;font-weight:650;display:flex;flex-direction:column;gap:6px}.kc-fields input,.kc-fields select{width:100%;min-width:0;box-sizing:border-box;border:1px solid #b5c7d9;border-radius:7px;padding:11px;font-size:16px;background:#fff8bb;color:#172d45}.kc-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.kc-actions button{background:#203d5d;color:#fff;border-radius:7px;padding:10px 14px}.kc-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.kc-summary>div{padding:12px;background:#edf3f8;border-radius:8px;font-size:12px}.kc-summary strong{display:block;font-size:20px;margin-top:6px;color:#16395d}.kc-events{padding-left:26px;line-height:1.9}.kc-outcome{font-weight:bold}.kc-error{color:#b42318;font-weight:bold}.kc-note{color:#5c6b79;border-top:1px solid #d9e2ec;padding-top:12px}@media(max-width:700px){.kc-fields{grid-template-columns:1fr}.kc-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* HCl calculator — independent, mobile-first */
+.hcl-wrap{max-width:1050px;margin:0 auto}.hcl-card{background:#fff;border:1px solid #d9e1eb;border-radius:12px;padding:16px;margin:14px 0;box-shadow:0 2px 8px #102f4c0a}.hcl-card h3{margin:0 0 12px}.hcl-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.hcl-fields label{display:flex;flex-direction:column;gap:5px;font-weight:650}.hcl-fields input,.hcl-fields select{box-sizing:border-box;width:100%;padding:11px;border:1px solid #aab9c9;border-radius:8px;background:white;color:#132a40;font-size:16px}.hcl-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.hcl-result{border:1px solid #d3e0eb;background:#f4f9ff;border-radius:10px;padding:12px;line-height:1.9}.hcl-result strong{font-size:1.14rem}.hcl-summary{grid-column:1/-1;padding:12px;border-radius:9px;background:#e3f4e9;font-weight:750}.hcl-wrap button{padding:10px 15px;border-radius:8px;cursor:pointer}#hclError{color:#aa2323;font-weight:700;margin-bottom:8px}@media(max-width:600px){.hcl-card{padding:12px}.hcl-fields{grid-template-columns:1fr}}
+
+/* HCl controls: same touch-friendly dark blue controls as chlorine planner */
+.hcl-actions,.hcl-mode-buttons{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+.hcl-actions button,.hcl-mode-buttons button{background:#203d5d;color:white;border:1px solid #203d5d;min-height:46px;font-size:15px;font-weight:750}
+.hcl-mode-buttons button{background:#eef4fa;color:#203d5d}
+.hcl-mode-buttons button.selected{background:#203d5d;color:#fff;box-shadow:inset 0 0 0 2px #9dc2ec}
+.hcl-meter{display:flex;align-items:stretch;gap:5px}
+.hcl-meter input{min-width:0;flex:1;text-align:center;background:#fff8bb}
+.hcl-meter button{min-width:45px;background:#203d5d;color:#fff;border:0;font-size:22px;line-height:1}
+.hcl-fields input:not([type=checkbox]),.hcl-fields select{background:#fff8bb}
+#hclClear{background:#a83131;color:#fff;border:0;min-height:46px}
+@media(max-width:600px){.hcl-mode-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.hcl-actions button{flex:1}}
+
+.hcl-quick{max-width:750px}.hcl-level-label{display:block;font-weight:750;margin:8px 0}.hcl-meter-main{max-width:460px;margin:8px 0 15px}.hcl-meter-main input{font-size:26px;font-weight:800;min-height:54px}.hcl-meter-main button{min-width:60px;font-size:26px}.hcl-quick-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.hcl-tile{border:1px solid #bdd4e9;border-radius:12px;background:#eff7ff;padding:12px;display:flex;flex-direction:column;gap:7px;min-width:0}.hcl-tile span{font-size:13px;color:#344f6a;font-weight:650}.hcl-tile strong{font-size:19px;color:#103657;overflow-wrap:anywhere}.hcl-mode-buttons button{flex:1;min-width:130px}@media(max-width:480px){.hcl-tile{padding:10px}.hcl-tile strong{font-size:16px}}
