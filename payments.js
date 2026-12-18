@@ -21,7 +21,13 @@ function pay(p){
  const due=nextDate(p.due,p.anchor);
  if(!confirm(p.name+' · '+euro(p.cents)+'\nΠληρώθηκε η '+(paid(p)+1)+'η δόση της '+fmt(p.due)+';'))return;
  const h={due:p.due,when:key(new Date()),cents:p.cents,anchor:p.anchor};
- if(replacePlan(p,{...p,due,history:[...p.history,h]}))toast(paid(p)+1===p.total?'Εξοφλήθηκε':'Επόμενη δόση: '+fmt(due));
+ const next={...p,due,history:[...p.history,h]};
+ if(!replacePlan(p,next))return;
+ if(paid(next)===next.total){toast('Εξοφλήθηκε');return}
+ state.selected=parseDate(due);
+ setView('calendar');
+ window.scrollTo(0,0);
+ toast('Επόμενη δόση: '+fmt(due));
 }
 function undo(p){
  const h=p.history.at(-1);
@@ -53,6 +59,8 @@ $('#planForm').onsubmit=e=>{
  if(editing?replacePlan(editing,p):commit([...plans(),p]))$('#planDialog').close();
 };
 const daily=document.createElement('section');shiftPanel.after(daily);
+const dueList=document.createElement('section');
+$('.calendar-toolbar').after(dueList);
 $('#calendarGrid').insertAdjacentHTML('afterend','<p id="legend" hidden>€ Απλήρωτη δόση · ✓ Πληρωμένη δόση</p>');
 function card(p,h=null,num=0){
  const box=document.createElement('article'),n=paid(p),left=p.total-n;
@@ -73,10 +81,17 @@ function drawBills(){
  $$(".money").forEach(el=>el.remove());
  const show=state.view==='payments',list=$('#planList'),dates=new Map();
  $('#payments').hidden=!show;daily.hidden=state.view!=='today';leavePanel.hidden=show;if(show)$('#addNote').hidden=true;
- daily.replaceChildren();list.replaceChildren();
+ daily.replaceChildren();list.replaceChildren();dueList.replaceChildren();
  if(!plans().length)list.innerHTML='<div class="empty-state"><strong>Δεν έχεις καταχωρίσει δόσεις.</strong>Πάτησε «Νέα δόση» για να ξεκινήσεις.</div>';
  for(const p of [...plans()].sort((a,b)=>Number(paid(a)===a.total)-Number(paid(b)===b.total)||a.due.localeCompare(b.due))){
  if(show)list.append(card(p));
+ if(state.view==='calendar' && paid(p)<p.total && p.due===key(state.selected) && p.due.slice(0,7)===key(state.month).slice(0,7)){
+  const b=document.createElement('button');
+  b.className='due-preview';
+  b.textContent=p.name+' · '+euro(p.cents)+' · '+fmt(p.due)+'\nΑπλήρωτη · '+(paid(p)+1)+'η από '+p.total+'   ›';
+  b.onclick=()=>setView('today');
+  dueList.append(b);
+ }
  if(paid(p)<p.total){dates.set(p.due,'€');if(p.due===key(state.selected))daily.append(card(p))}
  p.history.forEach((h,i)=>{if(!dates.has(h.due))dates.set(h.due,'✓');if(h.due===key(state.selected))daily.append(card(p,h,p.prior+i+1))});
  }

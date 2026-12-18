@@ -18,6 +18,30 @@ let workData;
 try{workData=JSON.parse(localStorage.getItem(SHIFT_KEY)||'null')}catch{}
 if(!workData||!workData.shifts)workData={shifts:{...seeds},leave:''};
 function persistWork(next=workData){try{localStorage.setItem(SHIFT_KEY,JSON.stringify(next));workData=next;return true}catch{toast('Δεν αποθηκεύτηκε. Ο χώρος της συσκευής είναι γεμάτος.');return false}}
+function withRoster(data){
+ if(data.throughAug27)return data;
+ // Each group records the last day of a run in the photographed month.
+ const runs=[
+ 'M1 R5 N12 R14 A21 R22 M29 R31',
+ 'R2 N9 R11 A18 R19 M26 R28',
+ 'R2 N9 R11 A18 R19 M26 R30 N31',
+ 'N6 R8 A15 R16 M23 R27 N30',
+ 'N4 R6 A13 R14 M21 R25 N31',
+ 'N1 R3 A10 R11 M18 R22 N29 R30',
+ 'R1 A8 R9 M16 R20 N27 R29 A31',
+ 'A5 R6 M13 R17 N24 R26 A31'
+ ];
+ const shifts={...data.shifts};
+ runs.forEach((row,m)=>{
+  let d=1;
+  for(const run of row.split(' ')){
+   const type={M:'morning',R:'off',A:'afternoon',N:'night'}[run[0]];
+   for(;d<=Number(run.slice(1));d++) shifts[key(new Date(2027,m,d))]??=type;
+  }
+ });
+ return {...data,shifts,throughAug27:true};
+}
+workData=withRoster(workData);
 persistWork();
 const shiftPanel=document.createElement('section');shiftPanel.id='shiftPanel';
 $('#weekStrip').after(shiftPanel);
@@ -48,6 +72,6 @@ const baseWorkCalendar=renderCalendar;renderCalendar=function(){baseWorkCalendar
 renderWeek=function(){const monday=new Date(state.selected);monday.setDate(monday.getDate()-((monday.getDay()+6)%7));$('#weekStrip').replaceChildren();for(let i=0;i<7;i++){const d=new Date(monday);d.setDate(d.getDate()+i);const b=document.createElement('button');b.dataset.date=key(d);b.className='day-pill '+(isSame(d,state.selected)?'active':'');b.innerHTML='<span>'+greekDays[d.getDay()]+'</span><strong>'+d.getDate()+'</strong>';b.onclick=()=>{state.selected=d;render();};$('#weekStrip').append(b);}};
 $('#prevMonth').onclick=()=>{state.month=new Date(state.month.getFullYear(),state.month.getMonth()-1,1);renderCalendar();};
 $('#nextMonth').onclick=()=>{state.month=new Date(state.month.getFullYear(),state.month.getMonth()+1,1);renderCalendar();};
-$('#exportData').onclick=()=>{const blob=new Blob([JSON.stringify({app:'Η Ατζέντα μου',version:3,notes:state.notes,workData},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='agenda-backup-'+key(new Date())+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
-$('#importData').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data.notes)||data.notes.some(n=>!n||typeof n.title!=='string'||typeof n.id!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(n.date)))throw Error();if(data.workData&&(!data.workData.shifts||Object.entries(data.workData.shifts).some(([d,t])=>!/^\d{4}-\d{2}-\d{2}$/.test(d)||!SHIFT_TYPES[t])))throw Error();if(data.workData && data.workData.plans!==undefined && !validPlans(data.workData.plans))throw Error();if(confirm('Να γίνει επαναφορά από το αντίγραφο; Οι σημειώσεις θα αντικατασταθούν. Αν περιλαμβάνει βάρδιες, δόσεις και άδεια θα αντικατασταθούν και αυτές.')){localStorage.setItem(STORAGE_KEY,JSON.stringify(data.notes));state.notes=data.notes;if(data.workData)persistWork({plans:workData.plans||[],...data.workData});$('#leaveBalance').value=workData.leave||'';scheduleReminders();render();toast('Το αντίγραφο φορτώθηκε');}}catch{toast('Μη έγκυρο αρχείο ή αδυναμία αποθήκευσης');}e.target.value='';};
+$('#exportData').onclick=()=>{const blob=new Blob([JSON.stringify({app:'Η Ατζέντα μου',version:4,notes:state.notes,workData},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='agenda-backup-'+key(new Date())+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
+$('#importData').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data.notes)||data.notes.some(n=>!n||typeof n.title!=='string'||typeof n.id!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(n.date)))throw Error();if(data.workData&&(!data.workData.shifts||Object.entries(data.workData.shifts).some(([d,t])=>!/^\d{4}-\d{2}-\d{2}$/.test(d)||!SHIFT_TYPES[t])))throw Error();if(data.workData && data.workData.plans!==undefined && !validPlans(data.workData.plans))throw Error();if(confirm('Να γίνει επαναφορά από το αντίγραφο; Οι σημειώσεις θα αντικατασταθούν. Αν περιλαμβάνει βάρδιες, δόσεις και άδεια θα αντικατασταθούν και αυτές.')){localStorage.setItem(STORAGE_KEY,JSON.stringify(data.notes));state.notes=data.notes;if(data.workData)persistWork(withRoster({plans:workData.plans||[],...data.workData}));$('#leaveBalance').value=workData.leave||'';scheduleReminders();render();toast('Το αντίγραφο φορτώθηκε');}}catch{toast('Μη έγκυρο αρχείο ή αδυναμία αποθήκευσης');}e.target.value='';};
 render();

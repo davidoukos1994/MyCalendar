@@ -1,237 +1,122 @@
 <!doctype html>
 <html lang="el">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#1f3b5b" />
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <meta http-equiv="Pragma" content="no-cache" />
-  <meta http-equiv="Expires" content="0" />
-  <title>Πρόγραμμα πλήρωσης δεξαμενών Hypochlorite / HCl</title>
-  <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="styles.css?v=6.4.3" />
-<style>.kc-rate-group{grid-column:1/-1;padding:12px;border:1px solid #cbd5e1;border-radius:12px}.kc-rate-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:9px;margin:10px 0}.kc-rate-grid label{display:flex;flex-direction:column;gap:4px}.kc-rate-grid input{width:100%;min-width:0;box-sizing:border-box;padding:9px;font-size:16px}.kc-rate-group small{display:block;color:#64748b}</style></head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b2a52">
+  <meta name="description" content="Προσωπική ατζέντα με ημερολόγιο, σημειώσεις και υπενθυμίσεις.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Η Ατζέντα μου">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="shifts.css">
+  <title>Η Ατζέντα μου</title>
+<link rel="stylesheet" href="payments.css"></head>
 <body>
-<header class="topbar">
-  <div><h1>Πρόγραμμα πλήρωσης δεξαμενών Hypochlorite / HCl <small class="version-badge">Kapachim_Calendar v4.8</small></h1><p>Κοινόχρηστη εφαρμογή — οι φωτογραφίες δεν αποθηκεύονται.</p></div>
-  <div class="status" id="saveStatus">Αποθηκεύτηκε</div>
-</header>
-<nav class="tabs" aria-label="Κύρια πλοήγηση">
-  <button class="tab active" data-view="salesOrder">Πρόγραμμα δεξαμενών υποχλωριώδους νατρίου</button>
-  <button class="tab" data-view="hcl">Υδροχλωρικό οξύ (HCl)</button>
-  <button class="tab" data-view="calcTools">Εργαλεία υπολογισμών</button>
-  <button class="tab" data-view="weekly">Εβδομαδιαίο</button>
-  <button class="tab" data-view="workProgram">Πρόγραμμα εργασιών</button>
-  <button class="tab" data-view="lists">Λίστες / Autocomplete</button>
-  <button class="tab" data-view="backup">Αντίγραφο ασφαλείας</button>
-  <button class="tab" data-view="settings">Ρυθμίσεις</button>
-</nav>
-<main>
-  <section id="salesOrder" class="view active">
-    <div class="sheet-title">ΠΡΟΓΡΑΜΜΑ ΔΕΞΑΜΕΝΩΝ ΥΠΟΧΛΩΡΙΩΔΟΥΣ ΝΑΤΡΙΟΥ</div>
-    <p class="hint">Η εφαρμογή δεξαμενών λειτουργεί μέσα σε αυτή την καρτέλα και διατηρεί τα δικά της αποθηκευμένα δεδομένα.</p>
-    <div class="embedded-app-wrap">
-      <iframe class="embedded-tank-app" src="tank-planner/index.html?v=5.2-total-fill" title="Πρόγραμμα δεξαμενών υποχλωριώδους νατρίου" loading="eager"></iframe>
-    </div>
-    <div class="legacy-sales-order" hidden aria-hidden="true">
-      <button id="addSalesOrderRow" type="button">＋ Νέα δεξαμενή</button>
-      <button id="resetSalesOrderDone" type="button">Επαναφορά ολοκληρώσεων</button>
-      <button id="clearSalesOrder" type="button">Καθαρισμός σειράς</button>
-      <div id="salesOrderEmpty" hidden></div>
-      <ol id="salesOrderList"></ol>
-    </div>
-  </section>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow" id="todayWeekday">ΣΗΜΕΡΑ</p>
+        <h1 id="todayDate">Η ατζέντα μου</h1>
+      </div>
+      <button class="icon-btn" id="openSettings" aria-label="Ρυθμίσεις">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.4a3.4 3.4 0 1 0 0-6.8 3.4 3.4 0 0 0 0 6.8Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.9 1.9-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56v.1h-2.7V20a1.7 1.7 0 0 0-1.03-1.56 1.7 1.7 0 0 0-1.88.34l-.06.06-1.9-1.9.06-.06A1.7 1.7 0 0 0 7.76 15a1.7 1.7 0 0 0-1.56-1.03h-.1v-2.7h.1A1.7 1.7 0 0 0 7.76 10a1.7 1.7 0 0 0-.34-1.88l-.06-.06 1.9-1.9.06.06a1.7 1.7 0 0 0 1.88.34A1.7 1.7 0 0 0 12.23 5v-.1h2.7V5a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.88-.34l.06-.06 1.9 1.9-.06.06A1.7 1.7 0 0 0 19.4 10a1.7 1.7 0 0 0 1.56 1.03h.1v2.7h-.1A1.7 1.7 0 0 0 19.4 15Z"/></svg>
+      </button>
+    </header>
 
+    <main>
+      <section class="week-strip" id="weekStrip" aria-label="Επιλογή ημέρας"></section>
 
-  <section id="hcl" class="view">
-    <div class="hcl-wrap">
-      <h2>Υδροχλωρικό οξύ (HCl) — Πρόβλεψη πλήρωσης</h2>
-      <p class="hint">Tank 1 και Tank 2: 3,50 m × 10,15 tn/m = 35,525 tn η καθεμία. D-902: 10 m³ × 1,15 tn/m³ = 11,50 tn.</p>
-      <div class="hcl-card hcl-quick">
-        <div class="hcl-fields">
-          <label>Παραγωγή (kg/h)<input id="hclRate" type="number" min="0" step="any" inputmode="decimal" placeholder="π.χ. 2000"></label>
-          <label>Έναρξη<input id="hclStart" type="datetime-local"></label>
+      <section class="summary-card">
+        <div>
+          <span class="summary-number" id="openCount">0</span>
+          <span class="summary-label">εκκρεμότητες</span>
         </div>
-        <div class="hcl-actions"><button type="button" id="hclNow">🕒 Τώρα</button><button type="button" id="hclSave">💾 Αποθήκευση</button><button type="button" id="hclReset">↺ Επαναφορά ώρας</button></div>
-        <div class="hcl-mode-buttons" aria-label="Πού πηγαίνει η παραγωγή"><button type="button" data-hcl-mode="both">Tank 1 + 2</button><button type="button" data-hcl-mode="d">D-902</button></div>
-        <select id="hclMode" hidden><option value="both">Tank 1 + 2</option><option value="d">D-902</option></select>
-      </div>
-      <div class="hcl-card hcl-quick">
-        <h3>Tank 1 + Tank 2 — κοινή στάθμη</h3>
-        <label class="hcl-level-label">Μέτρα τώρα (ίδια ένδειξη και στις δύο)</label>
-        <div class="hcl-meter hcl-meter-main"><button type="button" data-hcl-adjust="hclLevel1" data-delta="-0.1">−</button><input id="hclLevel1" type="number" min="0" max="3.5" step="0.01" inputmode="decimal" value="0"><button type="button" data-hcl-adjust="hclLevel1" data-delta="0.1">+</button></div>
-        <div id="hclTankQuick" class="hcl-quick-results" aria-live="polite"></div>
-      </div>
-      <div class="hcl-card hcl-quick">
-        <h3>D-902</h3><div class="hcl-fields">
-          <label>Τώρα (%)<span class="hcl-meter"><button type="button" data-hcl-adjust="hclLevelD" data-delta="-5">−</button><input id="hclLevelD" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="0"><button type="button" data-hcl-adjust="hclLevelD" data-delta="5">+</button></span></label>
-          <label>Στόχος (%)<span class="hcl-meter"><button type="button" data-hcl-adjust="hclTargetD" data-delta="-5">−</button><input id="hclTargetD" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="80"><button type="button" data-hcl-adjust="hclTargetD" data-delta="5">+</button></span></label>
-          <label>Πυκνότητα (tn/m³)<input id="hclDensity" type="number" min="0.01" step="any" value="1.15"></label>
+        <div class="progress-track"><span id="progressBar"></span></div>
+        <span class="progress-label" id="progressText">Η μέρα είναι ελεύθερη</span>
+      </section>
+
+      <section class="section-head">
+        <div>
+          <p class="section-kicker" id="selectedLabel">ΣΗΜΕΡΑ</p>
+          <h2>Σημειώσεις ημέρας</h2>
         </div>
-        <div id="hclDQuick" class="hcl-quick-results" aria-live="polite"></div>
-      </div>
-      <div id="hclError" role="status"></div>
-      <p class="hint">Εκτιμήσεις με σταθερή παραγωγή και χωρίς ενδιάμεσες φορτώσεις ή μεταφορές.</p>
-      <button type="button" id="hclClear">Καθαρισμός HCl</button>
-      <p class="hint">Οι τιμές αποθηκεύονται τοπικά στη συσκευή σου και δεν επηρεάζουν τις υπόλοιπες καρτέλες.</p>
-    </div>
-  </section>
+        <button class="text-btn" id="jumpToday">Σήμερα</button>
+      </section>
 
-  <section id="weekly" class="view">
-    <div class="weekly-production-planner" id="weeklyProductionPlanner">
-      <h2>Εβδομαδιαίο — πίνακας παραγωγής & βυτίων</h2>
-      <p class="hint">Στον ίδιο πίνακα, όπως στο Excel: γράφεις <b>πραγματικά μέτρα</b>, <b>kg/h</b> και <b>βυτία</b>. Όλα τα αποτελέσματα ενημερώνονται αμέσως, χωρίς να χρειάζεται η καρτέλα δεξαμενών.</p>
-      <div class="kc-simple" id="kcSimple">
-        <h3>Γρήγορη πρόβλεψη γεμίσματος εβδομάδας</h3>
-        <p>Συμπλήρωσε τα πραγματικά μέτρα στον πίνακα δεξαμενών παρακάτω. Εδώ επιλέγεις πού γεμίζεις τώρα και τη σειρά αλλαγής.</p>
-        <div class="kc-fields">
-          <div class="kc-rate-group"><strong>Παραγωγή ανά δεξαμενή (kg/hr)</strong><div id="kcTankRates" class="kc-rate-grid"></div><small>Γράψε διαφορετική παραγωγή για κάθε δεξαμενή που υπολογίζεις.</small></div>
-          <label>Από (ημερομηνία / ώρα)<input id="kcStart" type="datetime-local"></label>
-          <label>Μέχρι (ημερομηνία / ώρα)<input id="kcEnd" type="datetime-local"></label>
-          <label>Βυτία συνολικά (24,5 tn/βυτίο)<input id="kcTrucks" type="number" min="0" step="1" value="0"></label>
-          <label>Γεμίζω τώρα τη δεξαμενή<select id="kcCurrent"></select></label>
-          <label>Σειρά αλλαγής δεξαμενών<select id="kcOrder"><option value="forward">Z1 → Z2 → Z3 → D1 → D2</option><option value="custom">Δική μου σειρά (παρακάτω)</option></select></label>
-          <label id="kcCustomWrap" hidden>Επιλεγμένες δεξαμενές με τη σειρά που θα γεμίσουν (χωρισμένες με κόμμα)<input id="kcCustom" type="text" value="Z1,Z2,Z3,D1,D2" placeholder="Z2,Z3,D1,Z1,D2"></label>
+      <div class="agenda-list" id="agendaList"></div>
+
+      <button class="add-card" id="addNote">
+        <span class="plus">+</span>
+        <span><strong>Νέα σημείωση</strong><small>Πρόσθεσε ώρα και υπενθύμιση</small></span>
+      </button>
+
+      <section class="calendar-section" id="calendarSection" hidden>
+        <div class="calendar-toolbar">
+          <button class="icon-btn light" id="prevMonth" aria-label="Προηγούμενος μήνας">‹</button>
+          <h2 id="monthTitle"></h2>
+          <button class="icon-btn light" id="nextMonth" aria-label="Επόμενος μήνας">›</button>
         </div>
-        <div class="kc-actions"><button type="button" id="kcNow">Τώρα (έναρξη)</button><button type="button" id="kcCalc">Υπολογισμός</button><button type="button" id="kcClear">Καθαρισμός πρόβλεψης</button></div>
-        <div id="kcResults" aria-live="polite"></div>
-        <p class="kc-note">Οι αλλαγές υπολογίζονται διαδοχικά, με τα ξεχωριστά kg/hr κάθε δεξαμενής. Για δύο μόνο δεξαμενές επίλεξε «Δική μου σειρά» και γράψε π.χ. Z2,D2. Τα βυτία αφαιρούνται μόνο από το τελικό συνολικό ισοζύγιο, επειδή δεν έχουν δηλωθεί ώρες και δεξαμενές φόρτωσης. Επομένως οι ώρες αλλαγής δεν λαμβάνουν υπόψη φορτώσεις. Δεν αποτελεί οδηγία λειτουργίας της μονάδας.</p>
+        <div class="calendar-weekdays"><span>Δ</span><span>Τ</span><span>Τ</span><span>Π</span><span>Π</span><span>Σ</span><span>Κ</span></div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+      </section>
+
+      <section class="all-section" id="allSection" hidden>
+        <div class="section-head compact"><h2>Όλες οι σημειώσεις</h2></div>
+        <div class="agenda-list" id="allList"></div>
+      </section>
+    <section id="payments" hidden>
+<div class="section-head"><h2>Οι δόσεις μου</h2><button class="primary-btn" id="newPlan">＋ Νέα δόση</button></div>
+<div id="planList"></div></section></main>
+
+    <nav class="bottom-nav" aria-label="Κύρια πλοήγηση">
+      <button class="nav-item active" data-view="today"><svg viewBox="0 0 24 24"><path d="M4 8h16M8 3v3m8-3v3M6 5h12a2 2 0 0 1 2 2v12H4V7a2 2 0 0 1 2-2Z"/></svg><span>Σήμερα</span></button>
+      <button class="nav-item" data-view="calendar"><svg viewBox="0 0 24 24"><path d="M4 8h16M8 3v3m8-3v3M6 5h12a2 2 0 0 1 2 2v12H4V7a2 2 0 0 1 2-2Z"/><path d="M8 12h2m4 0h2m-8 4h2m4 0h2"/></svg><span>Ημερολόγιο</span></button>
+      <button class="nav-item" data-view="all"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Όλα</span></button>
+    <button class="nav-item" data-view="payments"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg>Δόσεις</button></nav>
+  </div>
+
+  <dialog id="noteDialog" class="sheet-dialog">
+    <form id="noteForm">
+      <div class="sheet-handle"></div>
+      <div class="dialog-head"><div><p class="section-kicker">ΠΡΟΣΩΠΙΚΗ ΑΤΖΕΝΤΑ</p><h2 id="dialogTitle">Νέα σημείωση</h2></div><button type="button" class="close-btn" data-close="noteDialog" aria-label="Κλείσιμο">×</button></div>
+      <input type="hidden" id="noteId">
+      <label>Τίτλος<input id="noteTitle" maxlength="80" placeholder="Τι θέλεις να θυμηθείς;" required></label>
+      <div class="form-row">
+        <label>Ημερομηνία<input type="date" id="noteDate" required></label>
+        <label>Ώρα<input type="time" id="noteTime"></label>
       </div>
-      <div class="weekly-actions"><button type="button" id="weeklyClearAll">Καθαρισμός εβδομαδιαίου</button></div><div class="excel-dashboard">
-        <div class="excel-sheet-box excel-tanks"><h3>ΔΕΞΑΜΕΝΕΣ</h3><div class="excel-scroll"><table class="excel-grid"><thead><tr><th>Δεξαμενή</th><th>Μέγιστο ύψος (m)</th><th>tn / μέτρο</th><th>Πραγματικά μέτρα (m)</th><th>Στόχος (m)</th><th>Ποσότητα (tn)</th><th>Μέτρα έως στόχο</th><th>Τόνοι έως στόχο</th><th>Πλήρωση στόχου*</th><th>Πλήρωση MAX*</th></tr></thead><tbody id="productionTankGrid"></tbody><tfoot><tr><th colspan="5">ΣΥΝΟΛΑ</th><th id="weeklyTankTotal">0,00</th><th id="weeklyFreeMeters">0,00</th><th id="weeklyFreeTotal">0,00</th><th colspan="2">—</th></tr></tfoot></table></div></div>
-        <div class="excel-sheet-box excel-production"><h3>ΠΑΡΑΓΩΓΗ</h3><div class="excel-rows"><label>Τρέχον kg/h <input id="weeklyKgH" type="text" inputmode="decimal" placeholder="π.χ. 3500"></label><label>Ημερομηνία / ώρα έναρξης <span class="now-date-row"><input id="weeklyProductionStart" type="datetime-local"><button type="button" id="weeklyNowBtn">Τώρα</button></span></label><label>Υπολογισμός έως (ημερομηνία / ώρα) <span class="now-date-row"><input id="weeklyProductionEnd" type="datetime-local"><button type="button" id="weeklyEndNowBtn">Τώρα</button></span></label><div id="weeklyPeriodError" role="status" style="color:#a12626;font-weight:600"></div><div>Διάρκεια υπολογισμού <strong id="weeklyPeriodHours">0 ώρες</strong></div><div>Παραγωγή επιλεγμένου διαστήματος <strong id="weeklyPeriodProduction">0,00 tn</strong></div><div>Παραγωγή μέχρι 08:00 επόμενης ημέρας <strong id="weeklyUntil8Kg">0 kg</strong></div><div>Παραγωγή μέχρι 08:00 (tn) <strong id="weeklyTo8">0 tn</strong></div><div>Παραγωγή ανά 24ωρο (kg) <strong id="weekly24hKg">0 kg</strong></div><div>Παραγωγή ανά 24ωρο (tn) <strong id="weekly24hTn">0 tn</strong></div></div></div>
-        <div class="excel-sheet-box excel-tankers"><h3>ΒΥΤΙΑ ΕΒΔΟΜΑΔΑΣ</h3><div class="excel-rows"><div>Αριθμός βυτίων (σύνολο εβδομάδας) <strong id="weeklyTankerCount">0</strong></div><div>Χωρητικότητα βυτίου <strong>24,50 tn</strong></div><div>Σύνολο απαιτούμενων tn <strong id="weeklyTankerTons">0,00 tn</strong></div></div><h3>ΒΥΤΙΑ ΣΗΜΕΡΙΝΗΣ ΗΜΕΡΑΣ</h3><div class="excel-rows"><label>Ημερομηνία <input type="date" id="weeklyTodayDate"></label><label>Αριθμός βυτίων <input type="number" id="weeklyTodayTankers" min="0" step="1" value="0"></label><div>Απαιτούμενοι tn <strong id="weeklyTodayTons">0,00 tn</strong></div></div></div>
-        <div class="excel-sheet-box excel-days"><h3>ΕΒΔΟΜΑΔΙΑΙΟ ΠΡΟΓΡΑΜΜΑ ΒΥΤΙΩΝ</h3><div class="excel-scroll"><table class="excel-grid"><thead><tr><th>Ημέρα</th><th>Ημερομηνία</th><th>Αριθμός βυτίων</th><th>Απαιτούμενοι tn (24,5 tn/βυτίο)</th></tr></thead><tbody id="weeklyBalanceBody"></tbody><tfoot><tr><th colspan="2">ΣΥΝΟΛΑ</th><th id="weeklyDayTotalCount">0</th><th id="weeklyDayTotalTons">0,00</th></tr></tfoot></table></div></div>
-        <div class="excel-sheet-box excel-24h"><h3>ΥΠΟΛΟΓΙΣΜΟΣ 24ΩΡΟΥ (08:00–08:00)</h3><div class="excel-rows"><div>Τρέχον kg/h <strong id="weeklyCurrentKgH">0 kg/h</strong></div><div>Παραγωγή 24ώρου (kg) <strong id="weekly24hKgRepeat">0 kg</strong></div><div>Παραγωγή 24ώρου (tn) <strong id="weeklyProduction24h">0,00 tn</strong></div></div></div>
-        <div class="excel-sheet-box excel-summary"><h3>ΣΥΝΟΛΙΚΑ (ΕΠΙΛΕΓΜΕΝΟ ΔΙΑΣΤΗΜΑ)</h3><div class="excel-rows"><div>Τρέχουσα ποσότητα στις δεξαμενές <strong id="weeklyCurrentStock">0 tn</strong></div><div>Παραγωγή επιλεγμένου διαστήματος <strong id="weeklyProduction7d">0 tn</strong></div><div>Βυτία στο επιλεγμένο διάστημα (tn) <strong id="weeklyExcelDemand">0 tn</strong></div><div class="excel-final">Εκτιμώμενη ποσότητα στο τέλος του διαστήματος <strong id="weeklyFinalStock">0 tn</strong></div></div></div>
-      </div>
-      <div id="weeklyProductionAdvice" class="production-advice"></div><p class="hint">*Οι ώρες πλήρωσης είναι θεωρητικές: υποθέτουν ότι όλη η δηλωμένη παραγωγή κατευθύνεται αποκλειστικά στη συγκεκριμένη δεξαμενή, χωρίς φορτώσεις ή άλλες εκροές. Δεν αποτελούν ταυτόχρονο πρόγραμμα πλήρωσης. Οι υπολογισμοί είναι ενδεικτικοί, με σταθερή παραγωγή και 24,5 tn/βυτίο.</p>
+      <label>Σημειώσεις<textarea id="noteText" rows="4" maxlength="800" placeholder="Πρόσθεσε λεπτομέρειες..."></textarea></label>
+      <label class="switch-row"><span><strong>Υπενθύμιση</strong><small>Ειδοποίηση την επιλεγμένη ώρα</small></span><input type="checkbox" id="noteReminder"><i></i></label>
+      <label id="repeatWrap">Επανάληψη<select id="noteRepeat"><option value="none">Καμία</option><option value="daily">Κάθε μέρα</option><option value="weekly">Κάθε εβδομάδα</option><option value="monthly">Κάθε μήνα</option></select></label>
+      <div class="form-actions"><button type="button" class="danger-btn" id="deleteNote" hidden>Διαγραφή</button><button class="primary-btn" type="submit">Αποθήκευση</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="settingsDialog" class="sheet-dialog">
+    <div class="settings-content">
+      <div class="sheet-handle"></div>
+      <div class="dialog-head"><div><p class="section-kicker">Η ΑΤΖΕΝΤΑ ΜΟΥ · V4</p><h2>Ρυθμίσεις</h2></div><button type="button" class="close-btn" data-close="settingsDialog">×</button></div>
+      <div class="setting-card"><div class="setting-icon">🔔</div><div><strong>Ειδοποιήσεις</strong><p id="notificationStatus">Δεν έχουν ενεργοποιηθεί</p></div><button id="enableNotifications" class="small-btn">Ενεργοποίηση</button></div>
+      <div class="info-box"><strong>Χρήσιμη συμβουλή</strong><p>Στο iPhone πρόσθεσε τη σελίδα στην Αφετηρία από το κουμπί Κοινοποίηση. Για πιο αξιόπιστες υπενθυμίσεις, άνοιγε την ατζέντα καθημερινά.</p></div>
+      <button id="exportData" class="outline-btn">Εξαγωγή αντιγράφου</button>
+      <label class="outline-btn file-btn">Εισαγωγή αντιγράφου<input id="importData" type="file" accept="application/json"></label>
     </div>
-    <div hidden aria-hidden="true"><input id="weekStart" type="date"><button id="weeklyCameraBtn"></button><input id="weeklyCamera" type="file"><button id="weeklyGalleryBtn"></button><input id="weeklyGallery" type="file"><button id="toggleWeekFit"></button><button id="clearWeekly"></button><table id="weeklyTable"><thead><tr><th id="weekRange"></th></tr><tr id="weeklyDays"></tr></thead><tbody id="weeklyBody"></tbody></table><span id="weekTotal"></span></div>
-  </section>
+  </dialog>
 
-  <section id="daily" class="view">
-    <div class="toolbar">
-      <label>Ημερομηνία <input type="date" id="dailyDate" /></label>
-      <button id="dailyCameraBtn">📷 Κάμερα</button><input type="file" id="dailyCamera" accept="image/*" capture="environment" hidden />
-      <button id="dailyGalleryBtn">🖼️ Συλλογή</button><input type="file" id="dailyGallery" accept="image/*" hidden />
-      <button id="addDailyRow">＋ Νέα γραμμή</button><button id="clearDaily" class="danger">Καθαρισμός ημέρας</button><button onclick="window.print()">Εκτύπωση</button>
-    </div>
-    <div class="sheet-title">ΚΑΘΗΜΕΡΙΝΟ ΠΡΟΓΡΑΜΜΑ ΦΟΡΤΩΣΕΩΝ</div>
-    <div class="sheet-wrap"><table class="excel daily-sheet" id="dailyTable"><thead><tr id="dailyHead"></tr></thead><tbody id="dailyBody"></tbody></table></div>
-  </section>
-
-
-
-  <section id="workProgram" class="view">
-    <div class="toolbar work-program-toolbar">
-      <label class="work-date-label">Ημερομηνία
-        <span class="work-date-wrap">
-          <input type="text" id="workProgramDateDisplay" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="ΗΗ/ΜΜ/ΕΕΕΕ" aria-label="Ημερομηνία σε μορφή ημέρα μήνας έτος" />
-          <button type="button" id="workProgramDatePickerBtn" class="date-picker-button" aria-label="Άνοιγμα ημερολογίου">📅</button>
-          <input type="date" id="workProgramDate" class="native-date-picker" tabindex="-1" aria-hidden="true" />
-        </span>
-      </label>
-      <label>Βάρδια <select id="workProgramShift"><option value="ΠΡΩΙ">ΠΡΩΙ</option><option value="ΑΠΟΓΕΥΜΑ">ΑΠΟΓΕΥΜΑ</option><option value="ΒΡΑΔΥ">ΒΡΑΔΥ</option></select></label>
-      <button id="clearWorkProgram" class="danger">Καθαρισμός ημέρας</button>
-    </div>
-    <div class="sheet-title">ΠΡΟΓΡΑΜΜΑ ΕΡΓΑΣΙΩΝ</div>
-    <div class="work-program-grid">
-      <article class="work-card">
-        <div class="work-card-head"><h2>Φορτώσεις βυτίων</h2><button id="addLoadingTask">＋ Φόρτωση</button></div>
-        <p class="hint">Συμπλήρωσε πελάτη ή εταιρία, όνομα ή αριθμό βυτίου και τη δεξαμενή που θα γεμίσει.</p>
-        <div id="loadingTasks" class="task-list"></div>
-      </article>
-      <article class="work-card">
-        <div class="work-card-head"><h2>Χειροκίνητες εργασίες</h2><button id="addManualTask">＋ Εργασία</button></div>
-        <p class="hint">Επίλεξε έτοιμη εργασία από το βελάκι ή γράψε ελεύθερα ό,τι θέλεις.</p>
-        <div id="manualTasks" class="task-list"></div>
-      </article>
-    </div>
-    <article class="work-card shift-log-card">
-      <div class="work-card-head"><h2>Ημερολόγιο βάρδιας</h2></div>
-      <p class="hint">Γράψε παρατηρήσεις, μετρήσεις ή οτιδήποτε συνέβη στη βάρδια.</p>
-      <textarea id="shiftLog" rows="4" placeholder="ΗΜΕΡΟΛΟΓΙΟ ΒΑΡΔΙΑΣ — ΕΛΕΥΘΕΡΟ ΚΕΙΜΕΝΟ"></textarea>
-    </article>
-    <article class="work-card analysis-card">
-      <div class="work-card-head"><h2>Αναλύσεις βάρδιας</h2><span id="analysisShiftLabel" class="shift-badge"></span></div>
-      <p class="hint">Το R-201 εμφανίζεται σε κάθε ώρα. Κάθε συμπληρωμένη μέτρηση γίνεται πράσινη, ώστε να βλέπεις αμέσως τι ολοκληρώθηκε και τι απομένει.</p>
-      <div id="analysisSchedule" class="analysis-schedule"></div>
-    </article>
-  </section>
-
-  <section id="lists" class="view">
-    <div class="cards">
-      <article class="card"><h2>Πελάτες / εταιρείες</h2><textarea id="clientsList" rows="12" placeholder="Μία ονομασία ανά γραμμή"></textarea></article>
-      <article class="card"><h2>Δεξαμενές / προϊόντα</h2><textarea id="tanksList" rows="12" placeholder="Μία ονομασία ανά γραμμή"></textarea></article>
-      <article class="card"><h2>Μεταφορείς</h2><textarea id="carriersList" rows="12" placeholder="Μία ονομασία ανά γραμμή"></textarea></article>
-      <article class="card"><h2>Υπεύθυνοι / άλλες ονομασίες</h2><textarea id="otherList" rows="12" placeholder="Μία ονομασία ανά γραμμή"></textarea></article>
-    </div>
-    <div class="toolbar"><button id="saveLists">Αποθήκευση λιστών</button><span class="list-save-status" id="listSaveStatus">Αποθηκεύονται αυτόματα</span></div>
-    <p class="hint">Γράψε τα πρώτα γράμματα για φιλτραρισμένες προτάσεις ή πάτησε ▾ για ολόκληρη την αλφαβητική λίστα. Μπορείς επίσης να αντιγράψεις και να επικολλήσεις το επιλεγμένο κελί.</p>
-  </section>
-
-  <section id="backup" class="view"><div class="card narrow"><h2>Αντίγραφο ασφαλείας δεδομένων</h2><p>Τα προγράμματα αποθηκεύονται τοπικά και συγχρονίζονται στην κοινόχρηστη βάση Supabase.</p><div class="stack"><button id="exportData">Λήψη αντιγράφου (.json)</button><label class="file-label">Επαναφορά από αρχείο<input type="file" id="importData" accept="application/json" hidden /></label><button id="eraseAll" class="danger">Διαγραφή όλων των δεδομένων</button></div></div></section>
-
-  <section id="settings" class="view">
-    <div class="card settings-card">
-      <h2>Ρυθμίσεις κοινής χρήσης</h2>
-      <p>Οι ρυθμίσεις είναι ήδη συμπληρωμένες. Συνήθως δεν χρειάζεται να τις αλλάξεις ξανά. Οι φωτογραφίες δεν αποθηκεύονται στο Supabase.</p>
-      <label class="settings-field">Supabase Project URL
-        <input id="settingsSupabaseUrl" type="url" autocomplete="off" spellcheck="false" />
-      </label>
-      <label class="settings-field">Publishable key
-        <div class="key-row"><input id="settingsSupabaseKey" type="password" autocomplete="off" spellcheck="false" /><button type="button" id="toggleSupabaseKey">Εμφάνιση</button></div>
-      </label>
-      <div class="toolbar">
-        <button id="saveConnectionSettings">Αποθήκευση & σύνδεση</button>
-        <button id="testConnection">Έλεγχος σύνδεσης</button>
-        <button id="resetConnectionSettings" class="secondary">Επαναφορά προεπιλογών</button>
-      </div>
-      <div id="connectionResult" class="connection-result" data-kind="idle">Δεν έχει γίνει ακόμη έλεγχος.</div>
-      <p class="hint">Για τις επόμενες αναβαθμίσεις θα ανεβάζεις μόνο τα αρχεία του νέου ZIP στο GitHub. Το Supabase θα χρειαστεί ξανά μόνο αν προστεθεί νέα βάση ή νέος πίνακας.</p>
-    </div>
-  </section>
-
-<section id="calcTools" class="view">
-<style>#calcTools .tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}#calcTools .tool{background:#fff;color:#20354b;border:1px solid #ccd7e2;border-radius:16px;padding:18px}#calcTools label{display:block;margin:12px 0;font-weight:600}#calcTools input:not([type=checkbox]){display:block;width:100%;box-sizing:border-box;font-size:16px;padding:10px;border:1px solid #b8c5d2;border-radius:8px;background:#fff9ce;color:#182b40}#calcTools output{display:block;font-size:22px;font-weight:bold;margin:8px 0;color:#145c94}#calcTools .tank{height:150px;width:90px;border:2px solid #7d8da0;border-radius:12px;position:relative;overflow:hidden}#dwFill{position:absolute;bottom:0;width:100%;background:#3585c5}#dwLine{position:absolute;width:100%;border-top:2px dashed #d34b4b}#calcTools .result{background:#edf5fc;border-radius:10px;padding:12px;margin:12px 0}#calcTools small{display:block;line-height:1.5}</style>
-<div class="sheet-title">ΕΡΓΑΛΕΙΑ ΥΠΟΛΟΓΙΣΜΩΝ</div><div class="tools-grid">
-<article class="tool" id="dwTool"><h2>Αυτονομία δεξαμενής νερού DW</h2>
-<label>Χωρητικότητα (m³)<input id="dwCap" inputmode="decimal" value="40"></label>
-<div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><div><label>Τρέχουσα στάθμη (%)<input id="dwLevel" inputmode="decimal" value="58"></label><output id="dwVolume"></output></div><div class="tank"><div id="dwFill"></div><div id="dwLine"></div></div></div>
-<input id="dwSlider" aria-label="Τρέχουσα στάθμη" type="range" min="0" max="100" step="0.1" value="58">
-<h3>Καταναλώσεις (m³/h)</h3><label>Υδροχλωρικό οξύ<input id="dwHcl" inputmode="decimal" value="0.400"></label><label>Χλωρίνη<input id="dwBleach" inputmode="decimal" value="4.300"></label><label>Καυστική σόδα<input id="dwSoda" inputmode="decimal" value="0.500"></label><label><input id="dwRegen" type="checkbox"> Αναγέννηση ρητίνης (+12,25 m³/h)</label><label>Κατώτατο όριο στάθμης (%)<input id="dwLimit" inputmode="decimal" value="20"></label><div class="result" aria-live="polite" id="dwResult"></div><small>Θεωρητική εκτίμηση χωρίς εισροή νερού και με σταθερές καταναλώσεις. Το όριο είναι επιλογή χρήστη, όχι πιστοποιημένο ασφαλές όριο λειτουργίας.</small><button type="button" id="dwReset">Επαναφορά τιμών</button></article>
-<article class="tool" id="dilTool"><h2>Υπολογισμός παρασκευασμάτων εργαστηρίου</h2><label>Αρχική συγκέντρωση (% κατά βάρος)<input id="dilStart" inputmode="decimal" value="10"></label><label>Επιθυμητή συγκέντρωση (% κατά βάρος)<input id="dilTarget" inputmode="decimal" value="3"></label><label>Ποσότητα αρχικού διαλύματος (ml)<input id="dilVol" inputmode="decimal" value="40"></label><label>Πυκνότητα αρχικού διαλύματος (g/ml)<input id="dilDensity" inputmode="decimal" value="0.90"></label><div class="result" aria-live="polite" id="dilResult"></div><div style="display:flex;height:24px;border-radius:8px;overflow:hidden" id="dilBar"><div id="dilPart" style="background:#d98216"></div><div style="background:#0787be;flex:1"></div></div><small>Ισοζύγιο μάζας, πυκνότητα νερού περίπου 1 g/ml. Η πυκνότητα διαλύματος πρέπει να επιβεβαιώνεται. Δεν αποτελεί οδηγία χειρισμού χημικών· ακολουθείτε SDS και διαδικασίες εγκατάστασης.</small><button type="button" id="dilReset">Επαναφορά τιμών</button></article>
-<article class="tool" id="generalTankTool"><h2>Αυτονομία δεξαμενών</h2>
-<label>Προϊόν / όνομα δεξαμενής<input id="gtName" placeholder="π.χ. Άλμη, HCl, Z1"></label>
-<label>Μονάδα ποσότητας<select id="gtUnit" style="width:100%;padding:10px;font-size:16px"><option value="m³">m³</option><option value="tn">Τόνοι (tn)</option><option value="kg">kg</option><option value="L">Λίτρα (L)</option></select></label>
-<label>Χωρητικότητα (<span data-gt-unit>m³</span>)<input id="gtCap" inputmode="decimal" value="40"></label>
-<div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><div><label>Τρέχουσα στάθμη (%)<input id="gtLevel" inputmode="decimal" value="60"></label><output id="gtVolume"></output></div><div class="tank"><div id="gtFill" style="position:absolute;bottom:0;width:100%;background:#3585c5"></div><div id="gtLine" style="position:absolute;width:100%;border-top:2px dashed #d34b4b"></div></div></div>
-<input id="gtSlider" aria-label="Τρέχουσα στάθμη" type="range" min="0" max="100" step="0.1" value="60">
-<label>Κατανάλωση / εκροή (<span data-gt-unit>m³</span>/h)<input id="gtOut" inputmode="decimal" value="3"></label>
-<label>Εισερχόμενη παροχή (<span data-gt-unit>m³</span>/h)<input id="gtIn" inputmode="decimal" value="0"></label>
-<label>Κατώτατο όριο (%)<input id="gtLimit" inputmode="decimal" value="20"></label>
-<div class="result" aria-live="polite" id="gtResult"></div><small>Χρησιμοποίησε την ίδια μονάδα σε χωρητικότητα και παροχές. Η αλλαγή μονάδας δεν μετατρέπει τις τιμές. Η στάθμη πρέπει να εκφράζει ποσοστό ποσότητας (όχι ύψους σε μη γραμμική δεξαμενή). Θεωρητική εκτίμηση με σταθερές παροχές, όχι εγκεκριμένο όριο ασφαλείας.</small><button type="button" id="gtReset">Επαναφορά τιμών</button></article></div></section>
-</main>
-<div class="floating-tools" aria-label="Εργαλεία κελιού"><button type="button" data-copy-cell title="Αντιγραφή">📋</button><button type="button" data-paste-cell title="Επικόλληση">📥</button></div>
-<dialog id="ocrDialog"><form method="dialog" class="ocr-panel"><div class="dialog-head"><h2>Ανάγνωση φωτογραφίας</h2><button value="cancel" aria-label="Κλείσιμο">✕</button></div><p>Η εικόνα δεν αποθηκεύεται. Στο εβδομαδιαίο και καθημερινό αναζητά πελάτες. </p><div class="progress"><div id="ocrBar"></div></div><div id="ocrMessage">Προετοιμασία…</div><textarea id="ocrText" rows="16"></textarea><div class="toolbar"><button type="button" id="insertOcrLines">Πέρασμα πελατών στα κελιά</button><button type="button" id="copyOcr">Αντιγραφή κειμένου</button><button value="cancel">Κλείσιμο</button></div></form></dialog>
-<script>
-// Αποφυγή παλιάς έκδοσης από service worker/cache μετά από αναβάθμιση στο GitHub.
-(async function refreshOldAppCache(){
-  try {
-    if ('serviceWorker' in navigator) {
-      const regs = await navigator.serviceWorker.getRegistrations();
-      await Promise.all(regs.map(r => r.unregister()));
-    }
-    if ('caches' in window) {
-      const names = await caches.keys();
-      await Promise.all(names.map(n => caches.delete(n)));
-    }
-  } catch (_) {}
-})();
-</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script><script src="app.js?v=6.3.0"></script><script src="weekly-production.js?v=6.4.0"></script>
-<script src="weekly-simulator.js?v=6.4.1"></script>
-<script src="hcl-calculator.js?v=3.7"></script>
-<script src="calc-tools.js?v=4.6"></script>
-</body></html>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+  <script src="shifts.js"></script>
+<dialog id="planDialog" class="sheet-dialog"><form id="planForm">
+<div class="dialog-head"><h2>Μηνιαίες δόσεις</h2><button type="button" class="close-btn" onclick="this.closest('dialog').close()" aria-label="Κλείσιμο">×</button></div>
+<label>Περιγραφή<input id="pName" placeholder="π.χ. Κινητό" required maxlength="70"></label>
+<label>Ποσό ανά δόση (€)<input id="pAmount" inputmode="decimal" placeholder="π.χ. 45,90" required></label>
+<div class="form-row"><label>Σύνολο δόσεων<input id="pTotal" type="number" inputmode="numeric" min="1" max="1200" required></label>
+<label>Ήδη πληρωμένες<input id="pPaid" type="number" inputmode="numeric" min="0" value="0" required></label></div>
+<label>Ημερομηνία επόμενης απλήρωτης δόσης<input id="pDate" type="date" min="1900-01-01" max="9800-12-31" required></label>
+<p id="pHint"></p><div class="form-actions"><button type="button" id="pDelete" class="danger-btn">Διαγραφή</button><button class="primary-btn">Αποθήκευση</button></div>
+</form></dialog><script src="payments.js"></script></body>
+</html>
